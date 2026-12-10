@@ -91,7 +91,7 @@ const blogUrl = computed(() => locale.value === 'ru'
   ? 'https://laraue.com/ru/blog/projects/learn-language'
   : 'https://laraue.com/blog/projects/learn-language');
 
-const faqItems = computed(() => [1, 2, 3, 4, 5, 6, 7].map((n) => ({
+const faqItems = computed(() => [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
   question: t(`faq${n}q`),
   answer: t(`faq${n}a`),
 })))
