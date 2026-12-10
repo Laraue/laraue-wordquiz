@@ -10,7 +10,6 @@ import {
 import LMainContent from "~/components/ui/LMainContent.vue";
 import LNavIcon from "~/components/ui/LNavIcon.vue";
 import LActionButton from "~/components/landins/LActionButton.vue";
-import LPlatformBadge from "~/components/landins/LPlatformBadge.vue";
 import LLandingIntro from "~/components/landins/LLandingIntro.vue";
 import LSteps from "~/components/landins/LSteps.vue";
 import LFeaturesGrid from "~/components/landins/LFeaturesGrid.vue";
@@ -161,9 +160,6 @@ useSchemaOrg([
           label: t('stat_free_label')
         }
       ]">
-      <template #badges>
-        <LPlatformBadge type="tg" title="Telegram Bot — Free" />
-      </template>
       <template #actions>
         <LActionButton :title="t('hero_cta')" :link="botLink" type="telegram" />
         <LActionButton :title="t('view_blog')" :link="blogUrl" type="site" />

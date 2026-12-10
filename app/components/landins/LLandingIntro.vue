@@ -17,9 +17,6 @@ defineProps<{
     <slot name="background" />
     <div class="hero-inner">
       <div>
-        <div class="platform-badges">
-          <slot name="badges" />
-        </div>
         <h1 class="hero-title" id="hero-heading">{{ title }}</h1>
         <p class="hero-sub">{{ postTitle }}</p>
         <div class="hero-actions">
@@ -56,8 +53,6 @@ defineProps<{
 
 .hero-inner{position:relative;z-index:1;max-width:1060px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 
-/* platform badges */
-.platform-badges{display:flex;align-items:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
 
 
 .hero-title{
