@@ -35,6 +35,7 @@ const levels = [
       <div class="key">{{ t('mock_p_review') }}</div>
       <div class="key">{{ t('mock_p_new') }}</div>
       <div class="key key--wide">{{ t('mock_p_share') }}</div>
+      <div class="key key--wide">{{ t('mock_menu') }}</div>
     </template>
   </LBotChat>
 </template>

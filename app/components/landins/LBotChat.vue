@@ -38,5 +38,4 @@ defineProps<{
 .chat-keys{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 16px}
 .chat-keys :deep(.key){padding:10px 8px;border-radius:10px;background:var(--color-accent-soft);color:var(--color-accent);font-size:14px;font-weight:var(--font-weight-medium);text-align:center;line-height:1.3}
 .chat-keys :deep(.key--wide){grid-column:1 / -1}
-.chat-keys :deep(.key--right){background:#e6f4ea;color:var(--color-success);box-shadow:inset 0 0 0 1.5px var(--color-success)}
 </style>
