@@ -324,12 +324,13 @@ useSchemaOrg([
 /* ══ SCREENSHOT ══ */
 .screenshot{padding:80px 60px;background:var(--color-workspace);border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);position:relative;overflow:hidden}
 .screenshot-inner{max-width:1060px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.screenshot .section-label{color:var(--color-accent)}
-.screenshot .section-label::after{background:var(--color-accent)}
-.screenshot .section-title{color:var(--color-text)}
-.screenshot-desc{font-size:16px;color:var(--color-muted);line-height:1.7;margin-bottom:32px}
+/* Headings of the blocks that do not use LSection: the same look as LSection's. */
+.screenshot .section-label,.oss .section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--color-accent)}
+.screenshot .section-label::after,.oss .section-label::after{content:'';flex:1;max-width:40px;height:1px;opacity:.5;background:var(--color-accent)}
+.screenshot .section-title,.oss .section-title{font-family:var(--serif);font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px;color:var(--color-text)}
+.screenshot-desc{font-size:17px;color:var(--color-muted);line-height:1.7;margin-bottom:32px}
 .screenshot-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
-.screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--color-text)}
+.screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--color-text)}
 .screenshot-feats li::before{content:'✓';font-weight:700;color:var(--color-success);flex-shrink:0;margin-top:1px}
 /* The second screenshot block: its image on the left, on the page's own background. */
 .screenshot--reverse{background:transparent;border-top:none}
