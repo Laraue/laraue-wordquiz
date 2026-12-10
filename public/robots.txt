@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://wordquiz.laraue.com/sitemap.xml
+Sitemap: https://wordquiz.laraue.com/sitemap_index.xml

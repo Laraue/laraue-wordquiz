@@ -86,6 +86,11 @@ const supportedLanguages = ref([
 // /start source label: users who come from this site show up as "wordquiz" in the bot's funnel.
 const botLink = "https://t.me/learn_lang_bot?start=source-wordquiz";
 
+// How the bot works inside: the article on laraue.com, in the visitor's language.
+const blogUrl = computed(() => locale.value === 'ru'
+  ? 'https://laraue.com/ru/blog/projects/learn-language'
+  : 'https://laraue.com/blog/projects/learn-language');
+
 const faqItems = computed(() => [1, 2, 3, 4, 5, 6, 7].map((n) => ({
   question: t(`faq${n}q`),
   answer: t(`faq${n}a`),
@@ -169,6 +174,7 @@ useSchemaOrg([
       </template>
       <template #actions>
         <LActionButton :title="t('hero_cta')" :link="botLink" type="telegram" />
+        <LActionButton :title="t('view_blog')" :link="blogUrl" type="site" />
       </template>
       <template #visual>
         <LVideo
