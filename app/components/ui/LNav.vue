@@ -4,7 +4,7 @@ const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 
 // Same /start source label as the page's buttons: users from this site show up as "wordquiz" in the bot's funnel.
-const botLink = 'https://t.me/learn_lang_bot?start=source-wordquiz'
+const botLink = useBotLink()
 </script>
 
 <template>
