@@ -65,6 +65,11 @@ function decline() {
     "cookieConsentText": "Saytdan qanday foydalanilishini tushunish uchun biz tahlil maqsadida cookie fayllaridan foydalanamiz. Saytdan foydalanishni davom ettirib, ulardan foydalanishga rozilik bildirasiz.",
     "cookieConsentAccept": "Qabul qilish",
     "cookieConsentDecline": "Rad etish"
+  },
+  "ar": {
+    "cookieConsentText": "نستخدم ملفات تعريف الارتباط (كوكيز) لأغراض التحليل، لنفهم كيف يستخدم الزوّار هذا الموقع. باستمرارك في التصفح فإنك توافق على استخدامها.",
+    "cookieConsentAccept": "قبول",
+    "cookieConsentDecline": "رفض"
   }
 }
 </i18n>
@@ -77,7 +82,7 @@ function decline() {
   bottom: 20px;
   z-index: 1000;
   max-width: 480px;
-  margin-left: auto;
+  margin-inline-start: auto;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid rgba(16,24,40, .12);

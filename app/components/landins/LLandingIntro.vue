@@ -47,7 +47,7 @@ defineProps<{
   background:transparent;
 }
 /* radial glow */
-.hero::after{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 16%,transparent) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;top:-20%;inset-inline-end:-10%;width:600px;height:600px;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 16%,transparent) 0%,transparent 70%);pointer-events:none}
 
 .hero--custom-bg::before,.hero--custom-bg::after{content:none}
 

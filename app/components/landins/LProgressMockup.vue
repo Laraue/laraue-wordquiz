@@ -46,5 +46,5 @@ const levels = [
 .level-name{font-weight:var(--font-weight-semibold)}
 .level-bar{height:8px;border-radius:4px;background:var(--color-border);overflow:hidden}
 .level-fill{display:block;height:100%;border-radius:4px;background:var(--color-chart-done)}
-.level-count{text-align:right;color:var(--color-muted);font-variant-numeric:tabular-nums}
+.level-count{text-align:end;color:var(--color-muted);font-variant-numeric:tabular-nums}
 </style>

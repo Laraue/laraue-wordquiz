@@ -21,7 +21,8 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 {
   "en": { "toTop": "Back to top" },
   "ru": { "toTop": "Наверх" },
-  "uz": { "toTop": "Yuqoriga" }
+  "uz": { "toTop": "Yuqoriga" },
+  "ar": { "toTop": "إلى الأعلى" }
 }
 </i18n>
 
@@ -41,7 +42,7 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 <style scoped>
 .scroll-top {
   position: fixed;
-  right: 24px;
+  inset-inline-end: 24px;
   bottom: 24px;
   z-index: 60;
   width: 44px;
@@ -75,7 +76,7 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 @media (max-width: 720px) {
   .scroll-top {
-    right: 16px;
+    inset-inline-end: 16px;
     bottom: 16px;
   }
 }
