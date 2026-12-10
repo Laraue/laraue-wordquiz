@@ -37,8 +37,8 @@ const { t, locale } = useI18n();
 
 // The try-it quiz is shown in the languages its word pool has translations for.
 const hasQuiz = computed(() => QUIZ_WORDS.some((word) => word.translations[locale.value]));
-// Sections alternate between the plain and the tinted background, and the tinted try-it block sits right after
-// the hero. Without it (English) the hero would touch the plain steps block, so the hero itself is tinted.
+// Backgrounds are the same in every language: hero plain, steps tinted, features plain and so on. The try-it
+// block (not on the English page) has a colour of its own, so it never merges with its neighbours.
 const supportedLanguages = ref([
   {
     name: t('l1'),
@@ -151,7 +151,6 @@ useSchemaOrg([
 <template>
   <LMainContent>
     <LLandingIntro
-        :class="{ 'hero--tinted': !hasQuiz }"
         :title="t('hero_title')"
         :post-title="t('hero_sub')"
         :statistics="[
@@ -183,13 +182,13 @@ useSchemaOrg([
     </LLandingIntro>
 
     <!-- ══ TRY IT: five questions of the bot's quiz ══ -->
-    <LSection v-if="hasQuiz" id="try" class="try-section" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="cream" horizontal>
+    <LSection v-if="hasQuiz" id="try" class="try-section" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="light" horizontal>
       <LTryQuiz :pair="locale" />
     </LSection>
 
     <!-- ══ HOW IT WORKS ══ -->
     <LSteps
-        type="light"
+        type="cream"
         :title="t('how_title')"
         :pre-title="t('how_label')"
         :post-title="t('how_sub')"
@@ -213,7 +212,7 @@ useSchemaOrg([
       :pre-title="t('feat_label')"
       :title="t('feat_title')"
       :post-title="t('feat_sub')"
-      type="cream"
+      type="light"
       :features="[
         {
           title: t('f1t'),
@@ -248,7 +247,7 @@ useSchemaOrg([
       ]" />
 
     <!-- ══ QUIZ MODE ══ -->
-    <section class="screenshot" id="quiz">
+    <section class="screenshot screenshot--tinted" id="quiz">
       <div class="screenshot-inner">
         <div>
           <div class="section-label">{{ t('quiz_label') }}</div>
@@ -285,7 +284,7 @@ useSchemaOrg([
       </div>
     </section>
 
-    <LSection class="features" :pre-title="t('lang_label')" :postTitle="t('lang_sub')" :title="t('lang_title')" type="light">
+    <LSection class="features" :pre-title="t('lang_label')" :postTitle="t('lang_sub')" :title="t('lang_title')" type="cream">
       <div class="languages-grid">
         <div v-for="language in supportedLanguages" class="lang-card">
           <div class="lang-flag">{{ language.value }}</div>
@@ -303,10 +302,10 @@ useSchemaOrg([
     </LSection>
 
     <!-- ══ FAQ ══ -->
-    <LFaqSection type="cream" :pre-title="t('faq_label')" :title="t('faq_title')" :items="faqItems" />
+    <LFaqSection type="light" :pre-title="t('faq_label')" :title="t('faq_title')" :items="faqItems" />
 
     <!-- ══ OPEN SOURCE ══ -->
-    <section class="oss" id="oss">
+    <section class="oss oss--tinted" id="oss">
       <div class="oss-inner">
         <div>
           <div class="section-label">{{ t('oss_label') }}</div>
@@ -346,11 +345,11 @@ useSchemaOrg([
 .screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--color-text)}
 .screenshot-feats li::before{content:'✓';font-weight:700;color:var(--color-success);flex-shrink:0;margin-top:1px}
 /* The second screenshot block: its image on the left, on the tinted background (the blocks alternate). */
-.screenshot--reverse{background:var(--color-workspace)}
-.hero--tinted{background:var(--color-workspace)}
+.screenshot--tinted,.oss--tinted{background:var(--color-workspace)}
 .screenshot--reverse .screenshot-inner>:first-child{order:2}
 
 /* The try-it block: the heading and the quiz window start at the same top line. */
+.try-section{background:color-mix(in srgb,var(--color-accent) 7%,var(--color-surface))}
 .try-section :deep(.section-inner.horizontal){align-items:start}
 
 /* ══ LANGUAGES ══ */
