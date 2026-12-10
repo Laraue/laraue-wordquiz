@@ -16,7 +16,7 @@ import LFeaturesGrid from "~/components/landins/LFeaturesGrid.vue";
 import LSection from "~/components/landins/LSection.vue";
 import LCallToAction from "~/components/landins/LCallToAction.vue";
 import LVideo from "~/components/landins/LVideo.vue";
-import LQuizMockup from "~/components/landins/LQuizMockup.vue";
+import LResultsMockup from "~/components/landins/LResultsMockup.vue";
 import LProgressMockup from "~/components/landins/LProgressMockup.vue";
 import LTryQuiz from "~/components/landins/LTryQuiz.vue";
 import { QUIZ_WORDS } from "~/data/quizWords";
@@ -260,7 +260,7 @@ useSchemaOrg([
           </ul>
           <LActionButton :title="t('hero_cta')" type="telegram" :link="botLink" />
         </div>
-        <LQuizMockup />
+        <LResultsMockup />
       </div>
     </section>
 
