@@ -2,6 +2,9 @@
 const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
+
+// Same /start source label as the page's buttons: users from this site show up as "wordquiz" in the bot's funnel.
+const botLink = 'https://t.me/learn_lang_bot?start=source-wordquiz'
 </script>
 
 <template>
@@ -21,6 +24,7 @@ const localePath = useLocalePath()
           class="nav-lang"
           :class="{ 'nav-lang--active': item.code === locale }"
         >{{ item.code.toUpperCase() }}</a>
+        <a :href="botLink" target="_blank" rel="noopener" class="nav-cta">{{ t('nav_start') }}</a>
       </nav>
     </div>
   </header>
@@ -35,6 +39,7 @@ const localePath = useLocalePath()
 .nav-lang{padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;color:var(--color-muted)}
 .nav-lang:hover{color:var(--color-text)}
 .nav-lang--active{color:var(--color-text);background:var(--color-divider)}
+.nav-cta{margin-inline-start:8px;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;background:var(--color-accent);color:#fff}
 @media(max-width:720px){
   .nav-inner{padding:0 22px}
   .nav-brand span{display:none}
