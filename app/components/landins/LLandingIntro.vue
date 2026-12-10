@@ -5,7 +5,6 @@ export interface Statistics {
 }
 
 defineProps<{
-  preTitle: String,
   title: String,
   postTitle: String,
   statistics?: Array<Statistics>
@@ -21,7 +20,6 @@ defineProps<{
         <div class="platform-badges">
           <slot name="badges" />
         </div>
-        <div class="hero-eyebrow">{{ preTitle }}</div>
         <h1 class="hero-title" id="hero-heading">{{ title }}</h1>
         <p class="hero-sub">{{ postTitle }}</p>
         <div class="hero-actions">
@@ -61,7 +59,6 @@ defineProps<{
 /* platform badges */
 .platform-badges{display:flex;align-items:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
 
-.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin-bottom:16px}
 
 .hero-title{
   font-family:var(--serif);

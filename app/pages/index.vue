@@ -145,7 +145,6 @@ useSchemaOrg([
 <template>
   <LMainContent>
     <LLandingIntro
-        :pre-title="t('hero_eyebrow')"
         :title="t('hero_title')"
         :post-title="t('hero_sub')"
         :statistics="[
