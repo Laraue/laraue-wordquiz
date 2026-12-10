@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PropType } from "vue";
 import LSection from "~/components/landins/LSection.vue";
 import LLinkedText from "~/components/landins/LLinkedText.vue";
 interface FaqItem {
@@ -9,6 +10,7 @@ defineProps({
   items: Array<FaqItem>,
   preTitle: { type: String, default: 'Questions' },
   title: { type: String, default: 'Frequently Asked Questions' },
+  type: { type: String as PropType<'light' | 'cream' | 'dark'>, default: 'light' },
 })
 
 const opened = ref<number[]>([]);
@@ -23,7 +25,7 @@ const toggleFaq = (index: number) => {
 
 <template>
   <LSection
-    type="light"
+    :type="type"
     :pre-title="preTitle"
     :title="title">
     <div class="faq-list">

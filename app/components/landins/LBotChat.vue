@@ -5,12 +5,14 @@
 defineProps<{
   /** What the card shows, for screen readers. */
   label: string,
+  /** The buttons are real ones the visitor can press: the card is then not read as one picture. */
+  interactive?: boolean,
 }>()
 </script>
 
 <template>
-  <div class="chat" role="img" :aria-label="label">
-    <div class="chat-body" aria-hidden="true">
+  <div class="chat" :role="interactive ? 'group' : 'img'" :aria-label="label">
+    <div class="chat-body" :aria-hidden="interactive ? undefined : true">
       <div class="chat-head">
         <span class="chat-avatar">VB</span>
         <span class="chat-name">Vocabulary Bot<small>bot</small></span>
@@ -38,4 +40,15 @@ defineProps<{
 .chat-keys{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 16px}
 .chat-keys :deep(.key){padding:10px 8px;border-radius:10px;background:var(--color-accent-soft);color:var(--color-accent);font-size:14px;font-weight:var(--font-weight-medium);text-align:center;line-height:1.3}
 .chat-keys :deep(.key--wide){grid-column:1 / -1}
+.chat-keys :deep(a.key){display:block;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
+.chat-keys :deep(a.key:hover){background:var(--color-accent-hover, var(--color-accent));filter:brightness(1.08)}
+.chat-keys :deep(a.key:focus-visible){outline:2px solid var(--color-accent);outline-offset:2px}
+.chat-keys :deep(button.key){border:0;font-family:inherit;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
+.chat-keys :deep(button.key:hover:not(:disabled)){background:var(--color-accent);color:#fff}
+.chat-keys :deep(button.key:focus-visible){outline:2px solid var(--color-accent);outline-offset:2px}
+.chat-keys :deep(button.key:disabled){cursor:default}
+.chat-keys :deep(.key--right){background:color-mix(in srgb, var(--color-success) 18%, transparent);color:var(--color-success)}
+.chat-keys :deep(.key--wrong){background:color-mix(in srgb, var(--color-danger) 16%, transparent);color:var(--color-danger)}
+.chat-keys :deep(.key--next){background:var(--color-accent);color:#fff}
+.chat-keys :deep(.key--hidden){visibility:hidden}
 </style>
