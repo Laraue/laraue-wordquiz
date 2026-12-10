@@ -47,4 +47,5 @@ defineProps<{
 .chat-keys :deep(.key--right){background:color-mix(in srgb, var(--color-success) 18%, transparent);color:var(--color-success)}
 .chat-keys :deep(.key--wrong){background:color-mix(in srgb, var(--color-danger) 16%, transparent);color:var(--color-danger)}
 .chat-keys :deep(.key--next){background:var(--color-accent);color:#fff}
+.chat-keys :deep(.key--hidden){visibility:hidden}
 </style>

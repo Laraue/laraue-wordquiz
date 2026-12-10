@@ -26,7 +26,8 @@ onMounted(() => {
   questions.value = buildQuiz(QUIZ_WORDS, props.pair)
 })
 
-const question = computed(() => questions.value[current.value])
+// After the last question the question card stays in the layout (hidden), so the block keeps one height.
+const question = computed(() => questions.value[Math.min(current.value, questions.value.length - 1)])
 const finished = computed(() => current.value >= questions.value.length)
 const answered = computed(() => chosen.value !== null)
 const isLast = computed(() => current.value === questions.value.length - 1)
@@ -65,7 +66,8 @@ function restart() {
 
 <template>
   <div class="try">
-    <LBotChat v-if="!finished && question" :label="t('try_alt')" interactive>
+    <div class="try-stack">
+    <LBotChat v-if="question" class="try-card" :class="{ 'try-card--hidden': finished }" :inert="finished" :label="t('try_alt')" interactive>
       <p>{{ t('try_question', { n: current + 1, total: questions.length }) }}</p>
       <p class="gap"><b>{{ question.word }}</b></p>
       <p>{{ t(`try_pos_${question.pos}`) }} · A1</p>
@@ -73,13 +75,15 @@ function restart() {
         <button v-for="(option, i) in question.options" :key="option" type="button" class="key"
                 :class="{ 'key--right': answered && i === question.correctIndex, 'key--wrong': answered && i === chosen && i !== question.correctIndex }"
                 :disabled="answered" @click="answer(i)">{{ mark(i) }}{{ option }}</button>
-        <button v-if="answered" type="button" class="key key--wide key--next" @click="next">
+        <!-- Always in the layout, hidden until an answer is given, so the card does not change its height. -->
+        <button type="button" class="key key--wide key--next" :class="{ 'key--hidden': !answered }"
+                :disabled="!answered" :tabindex="answered ? 0 : -1" :aria-hidden="!answered" @click="next">
           {{ isLast ? t('try_result') : t('try_next') }}
         </button>
       </template>
     </LBotChat>
 
-    <LBotChat v-else :label="t('try_alt')" interactive>
+    <LBotChat class="try-card" :class="{ 'try-card--hidden': !finished }" :inert="!finished" :label="t('try_alt')" interactive>
       <p><b>{{ t('try_score', { score, total: questions.length }) }}</b></p>
       <p class="gap">{{ t('try_note') }}</p>
       <template #buttons>
@@ -87,7 +91,9 @@ function restart() {
       </template>
     </LBotChat>
 
-    <div v-if="finished" class="try-cta">
+    </div>
+
+    <div class="try-cta" :class="{ 'try-cta--hidden': !finished }" :inert="!finished">
       <LActionButton :title="t('try_to_bot')" :link="botLink" type="telegram"
                      @click="gtag('event', 'quiz_to_bot', { pair: pair, score: score })" />
     </div>
@@ -95,5 +101,10 @@ function restart() {
 </template>
 
 <style scoped>
+/* The question card and the result card share one cell, so the block is as tall as the taller one. */
+.try-stack{display:grid}
+.try-card{grid-area:1 / 1;align-self:start}
+.try-card--hidden{visibility:hidden}
 .try-cta{display:flex;justify-content:center;margin-top:20px}
+.try-cta--hidden{visibility:hidden}
 </style>
