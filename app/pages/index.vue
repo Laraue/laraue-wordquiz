@@ -349,7 +349,7 @@ useSchemaOrg([
 .screenshot--reverse .screenshot-inner>:first-child{order:2}
 
 /* The try-it block: the heading and the quiz window start at the same top line. */
-.try-section{background:color-mix(in srgb,var(--color-accent) 7%,var(--color-surface))}
+.try-section{background:color-mix(in srgb,var(--color-accent) 16%,var(--color-surface))}
 .try-section :deep(.section-inner.horizontal){align-items:start}
 
 /* ══ LANGUAGES ══ */
