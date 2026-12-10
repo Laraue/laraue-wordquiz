@@ -387,6 +387,8 @@ useSchemaOrg([
   .languages-grid{grid-template-columns:repeat(2,1fr);gap:10px}
 }
 @media(max-width:420px){
-  .languages-grid{grid-template-columns:1fr}
+  /* Two columns on a phone: the code on top of the name instead of beside it. */
+  .lang-card{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 14px}
+  .lang-flag{font-size:22px}
 }
 </style>
