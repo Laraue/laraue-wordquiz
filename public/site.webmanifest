@@ -1,0 +1,19 @@
+{
+  "name": "Laraue Software",
+  "short_name": "Laraue",
+  "icons": [
+    {
+      "src": "https://laraue.com/static/images/icons/laraue-android-chrome-black-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://laraue.com/static/images/icons/laraue-android-chrome-black-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0f0e0c",
+  "background_color": "#0f0e0c",
+  "display": "standalone"
+}

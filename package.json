@@ -1,0 +1,25 @@
+{
+  "name": "laraue-wordquiz",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "test": "vitest run",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxtjs/i18n": "10.8.0",
+    "@nuxtjs/sitemap": "9.3.0",
+    "@unhead/schema-org": "3.4.1",
+    "nuxt": "4.7.1",
+    "nuxt-gtag": "5.1.0",
+    "vue": "3.5.47",
+    "vue-router": "5.6.1"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.3"
+  }
+}
