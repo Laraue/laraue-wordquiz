@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import LBotChat from "~/components/landins/LBotChat.vue";
-import LActionButton from "~/components/landins/LActionButton.vue";
 import { QUIZ_WORDS } from "~/data/quizWords";
 
 // A five-question taste of the bot's quiz in the bot's own look: a question, four translations to choose from,
@@ -87,15 +86,12 @@ function restart() {
       <p><b>{{ t('try_score', { score, total: questions.length }) }}</b></p>
       <p class="gap">{{ t('try_note') }}</p>
       <template #buttons>
+        <a :href="botLink" target="_blank" rel="noopener" class="key key--wide key--next"
+           @click="gtag('event', 'quiz_to_bot', { pair: pair, score: score })">{{ t('try_to_bot') }} ↗</a>
         <button type="button" class="key key--wide" @click="restart">{{ t('try_again') }}</button>
       </template>
     </LBotChat>
 
-    </div>
-
-    <div class="try-cta" :class="{ 'try-cta--hidden': !finished }" :inert="!finished">
-      <LActionButton :title="t('try_to_bot')" :link="botLink" type="telegram"
-                     @click="gtag('event', 'quiz_to_bot', { pair: pair, score: score })" />
     </div>
   </div>
 </template>
@@ -105,6 +101,5 @@ function restart() {
 .try-stack{display:grid}
 .try-card{grid-area:1 / 1;align-self:start}
 .try-card--hidden{visibility:hidden}
-.try-cta{display:flex;justify-content:center;margin-top:20px}
-.try-cta--hidden{visibility:hidden}
+
 </style>

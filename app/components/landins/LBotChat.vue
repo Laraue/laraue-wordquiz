@@ -40,6 +40,9 @@ defineProps<{
 .chat-keys{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px 16px}
 .chat-keys :deep(.key){padding:10px 8px;border-radius:10px;background:var(--color-accent-soft);color:var(--color-accent);font-size:14px;font-weight:var(--font-weight-medium);text-align:center;line-height:1.3}
 .chat-keys :deep(.key--wide){grid-column:1 / -1}
+.chat-keys :deep(a.key){display:block;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
+.chat-keys :deep(a.key:hover){background:var(--color-accent-hover, var(--color-accent));filter:brightness(1.08)}
+.chat-keys :deep(a.key:focus-visible){outline:2px solid var(--color-accent);outline-offset:2px}
 .chat-keys :deep(button.key){border:0;font-family:inherit;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
 .chat-keys :deep(button.key:hover:not(:disabled)){background:var(--color-accent);color:#fff}
 .chat-keys :deep(button.key:focus-visible){outline:2px solid var(--color-accent);outline-offset:2px}
