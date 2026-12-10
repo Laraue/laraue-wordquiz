@@ -76,7 +76,7 @@ const supportedLanguages = ref([
 ])
 
 // /start source label: users who come from this site show up as "wordquiz" in the bot's funnel.
-const botLink = "https://t.me/learn_lang_bot?start=source-wordquiz";
+const botLink = useBotLink();
 
 // How the bot works inside: the article on laraue.com, in the visitor's language.
 const blogUrl = computed(() => locale.value === 'ru'
