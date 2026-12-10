@@ -35,6 +35,12 @@ export default defineNuxtConfig({
   app: {
     head: {
       viewport: 'width=device-width, initial-scale=1.0',
+      meta: [
+        // Ownership of the site in Bing Webmaster Tools and Yandex Webmaster: keep them, the
+        // search engines re-check them from time to time.
+        { name: 'msvalidate.01', content: '29F7BF6A6FA77419602CEEA4F7448E97' },
+        { name: 'yandex-verification', content: '2a7f61ee4ff38447' },
+      ],
       link: [
         // Browser tab icon follows the OS/browser theme: the transparent mark on dark tabs, the
         // standard dark-square one on light tabs. The light links come last on purpose - browsers
