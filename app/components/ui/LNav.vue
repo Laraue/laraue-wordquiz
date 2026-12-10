@@ -41,7 +41,11 @@ const botLink = useBotLink()
 .nav-lang--active{color:var(--color-text);background:var(--color-divider)}
 .nav-cta{margin-inline-start:8px;padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;background:var(--color-accent);color:#fff}
 @media(max-width:720px){
-  .nav-inner{padding:0 22px}
+  .nav-inner{padding:0 16px;gap:8px}
   .nav-brand span{display:none}
+  /* five languages and the button must fit one line on a phone */
+  .nav-right{gap:2px}
+  .nav-lang{padding:6px}
+  .nav-cta{margin-inline-start:4px;padding:8px 12px;white-space:nowrap}
 }
 </style>

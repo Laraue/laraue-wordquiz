@@ -33,6 +33,7 @@ export default defineNuxtConfig({
     '/ru': { prerender: true },
     '/uz': { prerender: true },
     '/ar': { prerender: true },
+    '/fa': { prerender: true },
   },
   app: {
     head: {
@@ -66,6 +67,7 @@ export default defineNuxtConfig({
       { code: 'ru', name: 'Русский', language: 'ru', dir: 'ltr', file: 'ru.json' },
       { code: 'uz', name: 'Oʻzbekcha', language: 'uz-Latn', dir: 'ltr', file: 'uz.json' },
       { code: 'ar', name: 'العربية', language: 'ar', dir: 'rtl', file: 'ar.json' },
+      { code: 'fa', name: 'فارسی', language: 'fa', dir: 'rtl', file: 'fa.json' },
     ],
     defaultLocale: 'en',
     baseUrl: 'https://wordquiz.laraue.com',

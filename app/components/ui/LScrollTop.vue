@@ -22,7 +22,8 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
   "en": { "toTop": "Back to top" },
   "ru": { "toTop": "Наверх" },
   "uz": { "toTop": "Yuqoriga" },
-  "ar": { "toTop": "إلى الأعلى" }
+  "ar": { "toTop": "إلى الأعلى" },
+  "fa": { "toTop": "بازگشت به بالا" }
 }
 </i18n>
 
