@@ -60,6 +60,11 @@ function decline() {
     "cookieConsentText": "Мы используем файлы cookie для аналитики, чтобы понимать, как посетители используют этот сайт. Продолжая пользоваться сайтом, вы соглашаетесь с их использованием.",
     "cookieConsentAccept": "Принять",
     "cookieConsentDecline": "Отклонить"
+  },
+  "uz": {
+    "cookieConsentText": "Saytdan qanday foydalanilishini tushunish uchun biz tahlil maqsadida cookie fayllaridan foydalanamiz. Saytdan foydalanishni davom ettirib, ulardan foydalanishga rozilik bildirasiz.",
+    "cookieConsentAccept": "Qabul qilish",
+    "cookieConsentDecline": "Rad etish"
   }
 }
 </i18n>

@@ -31,6 +31,7 @@ export default defineNuxtConfig({
     // Every page is prerendered: a new language is a new entry here and in i18n.locales.
     '/': { prerender: true },
     '/ru': { prerender: true },
+    '/uz': { prerender: true },
   },
   app: {
     head: {
@@ -62,6 +63,7 @@ export default defineNuxtConfig({
     locales: [
       { code: 'en', name: 'English', language: 'en', dir: 'ltr', file: 'en.json' },
       { code: 'ru', name: 'Русский', language: 'ru', dir: 'ltr', file: 'ru.json' },
+      { code: 'uz', name: 'Oʻzbekcha', language: 'uz-Latn', dir: 'ltr', file: 'uz.json' },
     ],
     defaultLocale: 'en',
     baseUrl: 'https://wordquiz.laraue.com',

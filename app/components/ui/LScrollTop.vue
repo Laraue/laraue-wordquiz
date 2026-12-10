@@ -20,7 +20,8 @@ const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 <i18n lang="json">
 {
   "en": { "toTop": "Back to top" },
-  "ru": { "toTop": "Наверх" }
+  "ru": { "toTop": "Наверх" },
+  "uz": { "toTop": "Yuqoriga" }
 }
 </i18n>
 
