@@ -377,7 +377,8 @@ useSchemaOrg([
   .languages-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:860px){
-  .screenshot-inner,.oss-inner{grid-template-columns:1fr;gap:48px}
+  .screenshot-inner,.oss-inner{grid-template-columns:1fr;gap:32px}
+  .screenshot-inner>:first-child>:last-child{margin-bottom:0}
   .screenshot--reverse .screenshot-inner>:first-child{order:0}
   .languages-grid{grid-template-columns:repeat(2,1fr)}
 }
