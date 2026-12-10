@@ -95,6 +95,5 @@ function restart() {
 </template>
 
 <style scoped>
-.try{margin-top:40px}
 .try-cta{display:flex;justify-content:center;margin-top:20px}
 </style>

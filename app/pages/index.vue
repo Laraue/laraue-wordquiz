@@ -180,13 +180,13 @@ useSchemaOrg([
     </LLandingIntro>
 
     <!-- ══ TRY IT: five questions of the bot's quiz ══ -->
-    <LSection v-if="hasQuiz" id="try" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="light">
+    <LSection v-if="hasQuiz" id="try" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="cream" horizontal>
       <LTryQuiz :pair="locale" />
     </LSection>
 
     <!-- ══ HOW IT WORKS ══ -->
     <LSteps
-        type="cream"
+        type="light"
         :title="t('how_title')"
         :pre-title="t('how_label')"
         :post-title="t('how_sub')"
@@ -210,7 +210,7 @@ useSchemaOrg([
       :pre-title="t('feat_label')"
       :title="t('feat_title')"
       :post-title="t('feat_sub')"
-      type="light"
+      type="cream"
       :features="[
         {
           title: t('f1t'),
@@ -282,7 +282,7 @@ useSchemaOrg([
       </div>
     </section>
 
-    <LSection class="features" :pre-title="t('lang_label')" :postTitle="t('lang_sub')" :title="t('lang_title')" type="cream">
+    <LSection class="features" :pre-title="t('lang_label')" :postTitle="t('lang_sub')" :title="t('lang_title')" type="light">
       <div class="languages-grid">
         <div v-for="language in supportedLanguages" class="lang-card">
           <div class="lang-flag">{{ language.value }}</div>
@@ -300,7 +300,7 @@ useSchemaOrg([
     </LSection>
 
     <!-- ══ FAQ ══ -->
-    <LFaqSection :pre-title="t('faq_label')" :title="t('faq_title')" :items="faqItems" />
+    <LFaqSection type="cream" :pre-title="t('faq_label')" :title="t('faq_title')" :items="faqItems" />
 
     <!-- ══ OPEN SOURCE ══ -->
     <section class="oss" id="oss">
@@ -332,7 +332,7 @@ useSchemaOrg([
 
 <style scoped>
 /* ══ SCREENSHOT ══ */
-.screenshot{padding:80px 60px;background:var(--color-workspace);border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);position:relative;overflow:hidden}
+.screenshot{padding:80px 60px;background:transparent;border-bottom:1px solid var(--color-divider);position:relative;overflow:hidden}
 .screenshot-inner{max-width:1060px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 /* Headings of the blocks that do not use LSection: the same look as LSection's. */
 .screenshot .section-label,.oss .section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--color-accent)}
@@ -342,8 +342,8 @@ useSchemaOrg([
 .screenshot-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
 .screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--color-text)}
 .screenshot-feats li::before{content:'✓';font-weight:700;color:var(--color-success);flex-shrink:0;margin-top:1px}
-/* The second screenshot block: its image on the left, on the page's own background. */
-.screenshot--reverse{background:transparent;border-top:none}
+/* The second screenshot block: its image on the left, on the tinted background (the blocks alternate). */
+.screenshot--reverse{background:var(--color-workspace)}
 .screenshot--reverse .screenshot-inner>:first-child{order:2}
 
 /* ══ LANGUAGES ══ */
