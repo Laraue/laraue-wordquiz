@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import LSection from "~/components/landins/LSection.vue";
+import LLinkedText from "~/components/landins/LLinkedText.vue";
 interface FaqItem {
   question: string;
   answer: string;
@@ -32,7 +33,7 @@ const toggleFaq = (index: number) => {
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-body">
-          <p class="faq-content">{{ item.answer }}</p>
+          <p class="faq-content"><LLinkedText :text="item.answer" /></p>
         </div>
       </div>
     </div>

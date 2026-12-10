@@ -10,18 +10,18 @@ import {
 import LMainContent from "~/components/ui/LMainContent.vue";
 import LNavIcon from "~/components/ui/LNavIcon.vue";
 import LActionButton from "~/components/landins/LActionButton.vue";
-import LPlatformBadge from "~/components/landins/LPlatformBadge.vue";
 import LLandingIntro from "~/components/landins/LLandingIntro.vue";
 import LSteps from "~/components/landins/LSteps.vue";
 import LFeaturesGrid from "~/components/landins/LFeaturesGrid.vue";
 import LSection from "~/components/landins/LSection.vue";
 import LCallToAction from "~/components/landins/LCallToAction.vue";
 import LVideo from "~/components/landins/LVideo.vue";
-import LZoomImage from "~/components/landins/LZoomImage.vue";
+import LQuizMockup from "~/components/landins/LQuizMockup.vue";
+import LProgressMockup from "~/components/landins/LProgressMockup.vue";
 import LFaqSection from "~/components/landins/LFaqSection.vue";
 // The bot's video on the Laraue YouTube channel, recorded in laraue-videos (MIN-55).
 const videoId = "ItFpkDgZ3Kg";
-// The poster and the screenshots are on the static images server (/static/images), which
+// The video poster is on the static images server (/static/images), which
 // caches for a year: a changed image needs a new file name.
 const { imagesBaseAddress } = useRuntimeConfig().public;
 const image = (name: string) => `${imagesBaseAddress}${name}`;
@@ -30,14 +30,6 @@ const videoPosters = {
   960: image('vocabulary-bot-video-960.webp'),
   1280: image('vocabulary-bot-video-1280.webp'),
 };
-// Telegram screenshots, 1200x1520 at their largest (recorded at 2x for zooming in).
-const screenshot = (name: string) => ({
-  src: image(`${name}-480.webp`),
-  srcset: [480, 720, 1200].map((width) => `${image(`${name}-${width}.webp`)} ${width}w`).join(', '),
-  zoomSrc: image(`${name}-1200.webp`),
-});
-const quizScreenshot = screenshot('vocabulary-bot-quiz-v2');
-const progressScreenshot = screenshot('vocabulary-bot-progress-v2');
 
 const { t, locale } = useI18n();
 const supportedLanguages = ref([
@@ -84,7 +76,7 @@ const supportedLanguages = ref([
 ])
 
 // /start source label: users who come from this site show up as "wordquiz" in the bot's funnel.
-const botLink = "https://t.me/learn_lang_bot?start=source-wordquiz";
+const botLink = useBotLink();
 
 // How the bot works inside: the article on laraue.com, in the visitor's language.
 const blogUrl = computed(() => locale.value === 'ru'
@@ -152,7 +144,6 @@ useSchemaOrg([
 <template>
   <LMainContent>
     <LLandingIntro
-        :pre-title="t('hero_eyebrow')"
         :title="t('hero_title')"
         :post-title="t('hero_sub')"
         :statistics="[
@@ -169,9 +160,6 @@ useSchemaOrg([
           label: t('stat_free_label')
         }
       ]">
-      <template #badges>
-        <LPlatformBadge type="tg" title="Telegram Bot — Free" />
-      </template>
       <template #actions>
         <LActionButton :title="t('hero_cta')" :link="botLink" type="telegram" />
         <LActionButton :title="t('view_blog')" :link="blogUrl" type="site" />
@@ -246,7 +234,7 @@ useSchemaOrg([
         }
       ]" />
 
-    <!-- ══ QUIZ MODE SCREENSHOT ══ -->
+    <!-- ══ QUIZ MODE ══ -->
     <section class="screenshot" id="quiz">
       <div class="screenshot-inner">
         <div>
@@ -262,23 +250,11 @@ useSchemaOrg([
           </ul>
           <LActionButton :title="t('hero_cta')" type="telegram" :link="botLink" />
         </div>
-        <div>
-          <!-- Real screenshot if available, placeholder otherwise -->
-          <div class="screenshot-img">
-            <LZoomImage
-                v-bind="quizScreenshot"
-                sizes="(max-width: 860px) calc(100vw - 44px), 490px"
-                :alt="t('quiz_alt')"
-                :width="1200"
-                :height="1520"
-                :zoom-label="t('zoom_open')"
-                :close-label="t('zoom_close')" />
-          </div>
-        </div>
+        <LQuizMockup />
       </div>
     </section>
 
-    <!-- ══ MY PROGRESS SCREENSHOT ══ -->
+    <!-- ══ MY PROGRESS ══ -->
     <section class="screenshot screenshot--reverse" id="progress">
       <div class="screenshot-inner">
         <div>
@@ -292,18 +268,7 @@ useSchemaOrg([
             <li>{{ t('pf4') }}</li>
           </ul>
         </div>
-        <div>
-          <div class="screenshot-img">
-            <LZoomImage
-                v-bind="progressScreenshot"
-                sizes="(max-width: 860px) calc(100vw - 44px), 490px"
-                :alt="t('progress_alt')"
-                :width="1200"
-                :height="1520"
-                :zoom-label="t('zoom_open')"
-                :close-label="t('zoom_close')" />
-          </div>
-        </div>
+        <LProgressMockup />
       </div>
     </section>
 
@@ -359,15 +324,14 @@ useSchemaOrg([
 /* ══ SCREENSHOT ══ */
 .screenshot{padding:80px 60px;background:var(--color-workspace);border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);position:relative;overflow:hidden}
 .screenshot-inner{max-width:1060px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.screenshot .section-label{color:var(--color-accent)}
-.screenshot .section-label::after{background:var(--color-accent)}
-.screenshot .section-title{color:var(--color-text)}
-.screenshot-desc{font-size:16px;color:var(--color-muted);line-height:1.7;margin-bottom:32px}
+/* Headings of the blocks that do not use LSection: the same look as LSection's. */
+.screenshot .section-label,.oss .section-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--color-accent)}
+.screenshot .section-label::after,.oss .section-label::after{content:'';flex:1;max-width:40px;height:1px;opacity:.5;background:var(--color-accent)}
+.screenshot .section-title,.oss .section-title{font-family:var(--serif);font-size:clamp(26px,3vw,40px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px;color:var(--color-text)}
+.screenshot-desc{font-size:17px;color:var(--color-muted);line-height:1.7;margin-bottom:32px}
 .screenshot-feats{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
-.screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--color-text)}
+.screenshot-feats li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:var(--color-text)}
 .screenshot-feats li::before{content:'✓';font-weight:700;color:var(--color-success);flex-shrink:0;margin-top:1px}
-.screenshot-img{border-radius:14px;overflow:hidden;border:1px solid var(--color-border);box-shadow:var(--shadow-popover)}
-.screenshot-img-placeholder svg{width:40px;height:40px;stroke:currentColor;opacity:.4}
 /* The second screenshot block: its image on the left, on the page's own background. */
 .screenshot--reverse{background:transparent;border-top:none}
 .screenshot--reverse .screenshot-inner>:first-child{order:2}

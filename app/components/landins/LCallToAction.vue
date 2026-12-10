@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import LLinkedText from "~/components/landins/LLinkedText.vue";
+
   defineProps<{
     preTitle: string;
     title: string;
@@ -12,7 +14,7 @@
     <div class="cta-inner">
       <div class="cta-label">{{ preTitle }}</div>
       <h2 class="cta-title">{{ title }}</h2>
-      <p class="cta-sub">{{ postTitle }}</p>
+      <p class="cta-sub"><LLinkedText :text="postTitle" /></p>
       <div class="cta-actions">
         <slot></slot>
       </div>
