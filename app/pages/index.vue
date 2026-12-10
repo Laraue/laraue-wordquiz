@@ -18,6 +18,8 @@ import LCallToAction from "~/components/landins/LCallToAction.vue";
 import LVideo from "~/components/landins/LVideo.vue";
 import LQuizMockup from "~/components/landins/LQuizMockup.vue";
 import LProgressMockup from "~/components/landins/LProgressMockup.vue";
+import LTryQuiz from "~/components/landins/LTryQuiz.vue";
+import { QUIZ_WORDS } from "~/data/quizWords";
 import LFaqSection from "~/components/landins/LFaqSection.vue";
 // The bot's video on the Laraue YouTube channel, recorded in laraue-videos (MIN-55).
 const videoId = "ItFpkDgZ3Kg";
@@ -32,6 +34,9 @@ const videoPosters = {
 };
 
 const { t, locale } = useI18n();
+
+// The try-it quiz is shown in the languages its word pool has translations for.
+const hasQuiz = computed(() => QUIZ_WORDS.some((word) => word.translations[locale.value]));
 const supportedLanguages = ref([
   {
     name: t('l1'),
@@ -173,6 +178,11 @@ useSchemaOrg([
             sizes="(max-width: 720px) calc(100vw - 44px), (max-width: 1180px) calc((100vw - 200px) / 2), 490px" />
       </template>
     </LLandingIntro>
+
+    <!-- ══ TRY IT: five questions of the bot's quiz ══ -->
+    <LSection v-if="hasQuiz" id="try" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="light">
+      <LTryQuiz :pair="locale" />
+    </LSection>
 
     <!-- ══ HOW IT WORKS ══ -->
     <LSteps
