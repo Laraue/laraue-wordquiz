@@ -180,7 +180,7 @@ useSchemaOrg([
     </LLandingIntro>
 
     <!-- ══ TRY IT: five questions of the bot's quiz ══ -->
-    <LSection v-if="hasQuiz" id="try" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="cream" horizontal>
+    <LSection v-if="hasQuiz" id="try" class="try-section" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="cream" horizontal>
       <LTryQuiz :pair="locale" />
     </LSection>
 
@@ -345,6 +345,9 @@ useSchemaOrg([
 /* The second screenshot block: its image on the left, on the tinted background (the blocks alternate). */
 .screenshot--reverse{background:var(--color-workspace)}
 .screenshot--reverse .screenshot-inner>:first-child{order:2}
+
+/* The try-it block: the heading and the quiz window start at the same top line. */
+.try-section :deep(.section-inner.horizontal){align-items:start}
 
 /* ══ LANGUAGES ══ */
 .languages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
