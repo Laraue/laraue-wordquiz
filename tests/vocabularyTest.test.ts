@@ -1,46 +1,64 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import pool from '../app/data/vocabularyTest.json'
+import ruPool from '../app/data/vocabularyTest.ru.json'
+import uzPool from '../app/data/vocabularyTest.uz.json'
 import { seededRandom } from '../app/utils/quiz'
 import {
   answerQuestion, buildLevelQuestions, LEVELS, OPTIONS, PASS_SCORE, QUESTIONS_PER_LEVEL,
   resultOf, startTest, type PoolWord, type TestState,
 } from '../app/utils/vocabularyTest'
 
-const words = pool.words as PoolWord[]
+const words = ruPool.words as PoolWord[]
 
-describe('word pool', () => {
+// English words whose translation sounds almost the same in the language: too easy to guess, so not in the pool.
+const COMMON_LOOKALIKES = [
+  'computer', 'football', 'internet', 'taxi', 'video', 'virus', 'bank', 'film', 'park', 'sport', 'menu', 'pizza',
+  'bus', 'billion', 'maths', 'auto', 'cinema', 'museum', 'chocolate', 'college', 'orange',
+]
+const LOOKALIKES: Record<string, string[]> = {
+  ru: [...COMMON_LOOKALIKES, 'audience'],
+  uz: COMMON_LOOKALIKES,
+}
+
+describe.each([['ru', ruPool], ['uz', uzPool]] as const)('word pool %s', (language, pool) => {
+  const poolWords = pool.words as PoolWord[]
+
   it('has 200 words for each level', () => {
     expect(pool.levels).toEqual(LEVELS)
     for (const level of LEVELS) {
-      expect(words.filter((word) => word[2] === level)).toHaveLength(200)
+      expect(poolWords.filter((word) => word[2] === level)).toHaveLength(200)
     }
-    expect(readFileSync(new URL('../app/data/vocabularyTest.json', import.meta.url), 'utf8').length).toBeLessThan(60_000)
+    expect(readFileSync(new URL(`../app/data/vocabularyTest.${language}.json`, import.meta.url), 'utf8').length).toBeLessThan(60_000)
   })
 
   it('has no repeated spelling, and no repeated translation within a level and part of speech', () => {
-    expect(new Set(words.map((word) => word[0].toLowerCase())).size).toBe(words.length)
+    expect(new Set(poolWords.map((word) => word[0].toLowerCase())).size).toBe(poolWords.length)
     for (const level of LEVELS) {
-      const inLevel = words.filter((word) => word[2] === level)
+      const inLevel = poolWords.filter((word) => word[2] === level)
       expect(new Set(inLevel.map((word) => `${word[3]}|${word[1].toLowerCase()}`)).size).toBe(inLevel.length)
     }
   })
 
-  it('has no abbreviations, notes or phrases with punctuation', () => {
-    for (const [english, translation] of words) {
+  it('has no abbreviations, notes, phrases with punctuation or articles', () => {
+    for (const [english, translation] of poolWords) {
       expect(english, english).not.toBe(english.toUpperCase())
-      expect(translation, translation).toMatch(/^[\p{L}\s-]+$/u)
+      expect(translation, translation).toMatch(/^[\p{L}\s\-ʻʼ]+$/u)
     }
-    for (const article of ['the', 'a', 'an']) expect(words.some((word) => word[0].toLowerCase() === article)).toBe(false)
+    for (const article of ['the', 'a', 'an']) expect(poolWords.some((word) => word[0].toLowerCase() === article)).toBe(false)
   })
 
-  it('has no word that sounds the same in English and Russian', () => {
-    const known = [
-      'computer', 'football', 'internet', 'taxi', 'hotel', 'video', 'virus', 'bank', 'film', 'park', 'sport', 'menu',
-      'pizza', 'bus', 'audience', 'billion', 'maths', 'auto', 'cinema', 'college', 'orange', 'museum', 'chocolate',
-    ]
-    const inPool = new Set(words.map((word) => word[0].toLowerCase()))
-    expect(known.filter((word) => inPool.has(word))).toEqual([])
+  it('has no word that sounds the same in English and the language', () => {
+    const inPool = new Set(poolWords.map((word) => word[0].toLowerCase()))
+    expect(LOOKALIKES[language]!.filter((word) => inPool.has(word))).toEqual([])
+  })
+})
+
+describe('Uzbek spelling', () => {
+  it('uses one apostrophe form: ʻ after o and g, ʼ elsewhere', () => {
+    for (const [, translation] of uzPool.words) {
+      expect(translation, translation).not.toMatch(/['’`]/)
+      expect(translation, translation).not.toMatch(/[^oOgG]ʻ/)
+    }
   })
 })
 

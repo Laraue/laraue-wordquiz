@@ -6,7 +6,8 @@ import LSection from '~/components/landins/LSection.vue'
 import LFaqSection from '~/components/landins/LFaqSection.vue'
 import LCallToAction from '~/components/landins/LCallToAction.vue'
 import LActionButton from '~/components/landins/LActionButton.vue'
-import poolData from '~/data/vocabularyTest.json'
+import ruPool from '~/data/vocabularyTest.ru.json'
+import uzPool from '~/data/vocabularyTest.uz.json'
 import { TEXTS } from '~/data/vocabularyTestTexts'
 import { seededRandom } from '~/utils/quiz'
 import {
@@ -15,10 +16,10 @@ import {
 } from '~/utils/vocabularyTest'
 
 // The vocabulary test (MIN-84, stage 1): five questions per CEFR level, from A1 up, stopping at the first level
-// that is not passed. It runs in the browser from the fixed word pool in data/vocabularyTest.json (1,000 words of the
-// bot's word list, with no words that sound the same in English and Russian): no backend.
-// The page exists in Russian only; its texts are in data/vocabularyTestTexts.ts.
-defineI18nRoute({ locales: ['ru'] })
+// that is not passed. It runs in the browser from the fixed word pool of the language in data/vocabularyTest.<language>.json (1,000
+// words of the bot's word list, with no words that sound the same in English and the language): no backend.
+// The page exists in Russian and Uzbek; its texts are in data/vocabularyTestTexts.ts, keyed by language.
+defineI18nRoute({ locales: ['ru', 'uz'] })
 
 const { locale } = useI18n()
 const { gtag } = useGtag()
@@ -27,12 +28,13 @@ const text = computed(() => TEXTS[locale.value] ?? TEXTS.ru!)
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''))
 
-const pool = poolData.words as PoolWord[]
+const POOLS: Record<string, PoolWord[]> = { ru: ruPool.words as PoolWord[], uz: uzPool.words as PoolWord[] }
+const pool = computed(() => POOLS[locale.value] ?? POOLS.ru!)
 
 // The prerendered page and the first client render use the same words; they are re-rolled once it is
 // interactive, so each visit gets its own.
 const state = ref(startTest())
-const questions = ref<TestQuestion[]>(buildLevelQuestions(pool, 'A1', seededRandom(1)))
+const questions = ref<TestQuestion[]>(buildLevelQuestions(pool.value, 'A1', seededRandom(1)))
 const index = ref(0)
 const chosen = ref<number | null>(null)
 const pending = ref(state.value)
@@ -40,13 +42,13 @@ const started = ref(false)
 const finished = ref(false)
 
 onMounted(() => {
-  questions.value = buildLevelQuestions(pool, 'A1')
+  questions.value = buildLevelQuestions(pool.value, 'A1')
 })
 
 const question = computed(() => questions.value[Math.min(index.value, questions.value.length - 1)]!)
 const answered = computed(() => chosen.value !== null)
 const result = computed<Result>(() => resultOf(state.value.scores))
-const botLink = computed(() => useBotLink('ru', `vtest-${result.value.toLowerCase()}`))
+const botLink = computed(() => useBotLink(locale.value, `vtest-${result.value.toLowerCase()}`))
 const lastQuestion = computed(() => index.value === QUESTIONS_PER_LEVEL - 1)
 
 function mark(i: number) {
@@ -75,7 +77,7 @@ function next() {
     return
   }
   if (state.value.level !== before) {
-    questions.value = buildLevelQuestions(pool, state.value.level)
+    questions.value = buildLevelQuestions(pool.value, state.value.level)
     index.value = 0
   } else {
     index.value++
@@ -85,7 +87,7 @@ function next() {
 function restart() {
   state.value = startTest()
   pending.value = state.value
-  questions.value = buildLevelQuestions(pool, 'A1')
+  questions.value = buildLevelQuestions(pool.value, 'A1')
   index.value = 0
   chosen.value = null
   started.value = false
@@ -96,7 +98,7 @@ function restart() {
 const WORDS_SHOWN = 60
 const wordsByLevel = computed(() => LEVELS.map((level) => ({
   level,
-  words: pool.filter((word) => word[2] === level).slice(0, WORDS_SHOWN),
+  words: pool.value.filter((word) => word[2] === level).slice(0, WORDS_SHOWN),
 })))
 
 const faqItems = computed(() => text.value.faq)
@@ -106,7 +108,7 @@ useSeoMeta({
   description: computed(() => text.value.seoDescription),
   ogTitle: computed(() => text.value.seoTitle),
   ogDescription: computed(() => text.value.seoDescription),
-  ogImage: `${imagesBaseAddress}learn-language-bot-og-ru.png`,
+  ogImage: `${imagesBaseAddress}learn-language-bot-og${locale.value === 'ru' ? '-ru' : ''}.png`,
   ogImageWidth: '1200',
   ogImageHeight: '630',
   ogImageType: 'image/png',
@@ -189,7 +191,7 @@ useSchemaOrg([
     <LFaqSection type="cream" :items="faqItems" :pre-title="''" :title="text.faqTitle" />
 
     <LCallToAction :title="text.ctaTitle" :pre-title="text.ctaEyebrow" :post-title="text.ctaSub">
-      <LActionButton :title="text.ctaButton" :link="useBotLink('ru', 'vtest')" type="telegram" />
+      <LActionButton :title="text.ctaButton" :link="useBotLink(locale.value, 'vtest')" type="telegram" />
     </LCallToAction>
   </LMainContent>
 </template>

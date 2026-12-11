@@ -35,6 +35,7 @@ export default defineNuxtConfig({
     '/ar': { prerender: true },
     '/fa': { prerender: true },
     '/ru/vocabulary-test': { prerender: true },
+    '/uz/vocabulary-test': { prerender: true },
   },
   app: {
     head: {
