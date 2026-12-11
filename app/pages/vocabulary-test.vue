@@ -229,14 +229,14 @@ useSchemaOrg([
 .vt-title{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-bottom:18px;color:var(--color-text)}
 .vt-sub{font-size:17px;color:var(--color-muted);line-height:1.7}
 .vt-shared{margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--color-accent-soft);color:var(--color-text);font-size:15px;line-height:1.55}
-/* The question panel and the result panel share one cell and both stretch to it, so the block keeps its height
-   whatever the question or the translations are. One font family and four sizes: 28 (the word), 18 (the result), 15, 13. */
+/* The question panel and the result panel share one cell and both stretch to it (the options grow to fill the
+   question panel), so the block keeps its height whatever the question, the translations or the result are. One font family and four sizes: 28 (the word), 18 (the result), 15, 13. */
 .vt-stack{display:grid}
-.vt-panel{grid-area:1 / 1;display:flex;flex-direction:column;min-height:430px;padding:24px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover);font-family:inherit;font-size:15px;line-height:1.5;color:var(--color-text)}
+.vt-panel{grid-area:1 / 1;display:flex;flex-direction:column;padding:24px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover);font-family:inherit;font-size:15px;line-height:1.5;color:var(--color-text)}
 .vt-panel--hidden{visibility:hidden}
 .vt-step{font-size:13px;font-weight:var(--font-weight-semibold);color:var(--color-muted)}
 .vt-word{margin:8px 0 18px;min-height:2.4em;font-size:28px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
-.vt-options{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}
+.vt-options{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(52px,1fr);gap:8px}
 .vt-option,.vt-action{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:15px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
 .vt-option:hover:not(:disabled),.vt-action:hover:not(:disabled){background:var(--color-accent);color:#fff}
 .vt-option:focus-visible,.vt-action:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
@@ -247,10 +247,10 @@ useSchemaOrg([
 .vt-action--primary:hover:not(:disabled){filter:brightness(1.08)}
 .vt-action:disabled{background:var(--color-soft);color:var(--color-muted);cursor:default}
 .vt-panel > .vt-action{margin-top:auto}
-.vt-options + .vt-action{margin-top:14px}
+.vt-options + .vt-action{margin-top:14px;flex:none}
 .vt-result{font-size:18px}
-.vt-advice{margin-top:10px}
-.vt-scores{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--color-muted)}
+.vt-advice{margin-top:10px;min-height:4.5em}
+.vt-scores{list-style:none;margin:12px 0 0;padding:0;min-height:1.5em;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--color-muted)}
 .vt-note{margin-top:10px;font-size:13px;color:var(--color-muted)}
 .vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
 .vt-action--wide{grid-column:1 / -1}
@@ -265,8 +265,9 @@ useSchemaOrg([
 }
 @media(max-width:720px){
   .vt-hero{padding:36px 22px 56px}
-  .vt-panel{padding:18px;min-height:470px}
+  .vt-panel{padding:18px}
   .vt-word{min-height:0}
-  .vt-options{grid-auto-rows:auto}
+  .vt-options{grid-template-columns:1fr}
+  .vt-advice{min-height:7em}
 }
 </style>
