@@ -18,7 +18,7 @@ const botLink = useBotLink()
         <a
           v-for="item in locales"
           :key="item.code"
-          :href="switchLocalePath(item.code)"
+          :href="switchLocalePath(item.code) || localePath('/', item.code)"
           :hreflang="item.language"
           :lang="item.language"
           class="nav-lang"

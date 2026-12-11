@@ -34,6 +34,7 @@ export default defineNuxtConfig({
     '/uz': { prerender: true },
     '/ar': { prerender: true },
     '/fa': { prerender: true },
+    '/ru/test-slovarnogo-zapasa': { prerender: true },
   },
   app: {
     head: {

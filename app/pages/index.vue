@@ -20,6 +20,7 @@ import LResultsMockup from "~/components/landins/LResultsMockup.vue";
 import LProgressMockup from "~/components/landins/LProgressMockup.vue";
 import LTryQuiz from "~/components/landins/LTryQuiz.vue";
 import { QUIZ_WORDS } from "~/data/quizWords";
+import { TEXTS as VOCABULARY_TEST_TEXTS } from "~/data/vocabularyTestTexts";
 import LFaqSection from "~/components/landins/LFaqSection.vue";
 // The bot's video on the Laraue YouTube channel, recorded in laraue-videos (MIN-55).
 const videoId = "ItFpkDgZ3Kg";
@@ -34,6 +35,9 @@ const videoPosters = {
 };
 
 const { t, locale } = useI18n();
+const localePath = useLocalePath();
+// The vocabulary test page exists in the languages that have its texts.
+const vocabularyTest = computed(() => VOCABULARY_TEST_TEXTS[locale.value]);
 
 // The try-it quiz is shown in the languages its word pool has translations for.
 const hasQuiz = computed(() => QUIZ_WORDS.some((word) => word.translations[locale.value]));
@@ -183,7 +187,12 @@ useSchemaOrg([
 
     <!-- ══ TRY IT: five questions of the bot's quiz ══ -->
     <LSection v-if="hasQuiz" id="try" class="try-section" :pre-title="t('try_label')" :title="t('try_title')" :post-title="t('try_sub')" type="light" horizontal>
-      <LTryQuiz :pair="locale" />
+      <div>
+        <LTryQuiz :pair="locale" />
+        <p v-if="vocabularyTest" class="try-more">
+          <NuxtLink :to="localePath('/test-slovarnogo-zapasa')">{{ vocabularyTest.landingLink }}</NuxtLink>
+        </p>
+      </div>
     </LSection>
 
     <!-- ══ HOW IT WORKS ══ -->
@@ -351,6 +360,9 @@ useSchemaOrg([
 /* The try-it block: the heading and the quiz window start at the same top line. */
 .try-section{background:color-mix(in srgb,var(--color-accent) 16%,var(--color-surface))}
 .try-section :deep(.section-inner.horizontal){align-items:start}
+.try-more{margin-top:18px;text-align:center;font-size:15px}
+.try-more a{color:var(--color-accent);font-weight:var(--font-weight-semibold);text-decoration:none}
+.try-more a:hover{text-decoration:underline}
 
 /* ══ LANGUAGES ══ */
 .languages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
