@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import pool from '../app/data/vocabularyTest.json'
-import { buildPool, LEVELS as POOL_LEVELS, WORDS_PER_LEVEL } from '../scripts/vocabularyPool.mjs'
+import { ALWAYS_SKIP, buildPool, LEVELS as POOL_LEVELS, soundsAlike, WORDS_PER_LEVEL } from '../scripts/vocabularyPool.mjs'
 import { seededRandom } from '../app/utils/quiz'
 import {
   answerQuestion, buildLevelQuestions, LEVELS, OPTIONS, parseResult, PASS_SCORE, QUESTIONS_PER_LEVEL,
@@ -11,18 +11,30 @@ import {
 const words = pool.words as PoolWord[]
 
 describe('pool script', () => {
+  const entry = (id: number, word: string, level: string, pos: string, frequency: number, text?: string, transcription?: string) => ({
+    id, word, cefrLevel: level, partOfSpeech: pos, frequency,
+    translations: text ? [{ language: 'ru', text, transcription }] : [{ language: 'fr', text: 'chat', transcription: 'sha' }],
+  })
   const bot = [
-    { id: 1, word: 'car', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 10, translations: [{ language: 'ru', text: 'машина' }] },
-    { id: 2, word: 'day', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 9, translations: [{ language: 'ru', text: 'день' }] },
-    // Not a single word, a homograph of "car", no translation, a translation another word already has.
-    { id: 3, word: 'ice cream', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 10, translations: [{ language: 'ru', text: 'мороженое' }] },
-    { id: 4, word: 'Car', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 10, translations: [{ language: 'ru', text: 'авто' }] },
-    { id: 5, word: 'cat', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 10, translations: [{ language: 'fr', text: 'chat' }] },
-    { id: 6, word: 'auto', cefrLevel: 'A1', partOfSpeech: 'noun', frequency: 10, translations: [{ language: 'ru', text: 'Машина' }] },
-    { id: 7, word: 'run', cefrLevel: 'A2', partOfSpeech: 'verb', frequency: 5, translations: [{ language: 'ru', text: 'бежать' }] },
+    entry(1, 'car', 'A1', 'noun', 10, 'машина', 'mashina'),
+    entry(2, 'day', 'A1', 'noun', 9, 'день', "den'"),
+    // Not a single word, a homograph of "car", no Russian translation, a translation another word already has.
+    entry(3, 'ice cream', 'A1', 'noun', 10, 'мороженое', 'morozhenoye'),
+    entry(4, 'Car', 'A1', 'noun', 10, 'авто', 'avto'),
+    entry(5, 'cat', 'A1', 'noun', 10),
+    entry(6, 'lorry', 'A1', 'noun', 10, 'Машина', 'mashina'),
+    // Sounds like the English word, an abbreviation, a phrase with punctuation, an article, no transcription.
+    entry(7, 'computer', 'A1', 'noun', 10, 'компьютер', "komp'yuter"),
+    entry(8, 'ID', 'A1', 'noun', 10, 'удостоверение', 'udostoverenie'),
+    entry(9, 'hello', 'A1', 'noun', 10, 'Привет!', 'privet'),
+    entry(10, 'the', 'A1', 'determiner', 10, 'не используется', 'ne ispol\'zuyetsya'),
+    entry(11, 'ball', 'A1', 'noun', 10, 'мяч'),
+    entry(12, 'run', 'A2', 'verb', 5, 'бежать', "bezhat'"),
+    // The same spelling at A2: only the lower level has it.
+    entry(13, 'day', 'A2', 'noun', 9, 'сутки', 'sutki'),
   ]
 
-  it('keeps single words with a translation, most frequent first, without repeats', () => {
+  it('keeps single words with a translation, most frequent first, without repeats or lookalikes', () => {
     const result = buildPool(bot)
     expect(result.words).toEqual([
       ['car', 'машина', 'A1', 'noun'],
@@ -40,12 +52,48 @@ describe('pool script', () => {
     expect(readFileSync(new URL('../app/data/vocabularyTest.json', import.meta.url), 'utf8').length).toBeLessThan(60_000)
   })
 
-  it('has no repeated spelling and no repeated translation within a level and part of speech', () => {
+  it('has no repeated spelling, and no repeated translation within a level and part of speech', () => {
+    expect(new Set(words.map((word) => word[0].toLowerCase())).size).toBe(words.length)
     for (const level of LEVELS) {
       const inLevel = words.filter((word) => word[2] === level)
-      expect(new Set(inLevel.map((word) => word[0].toLowerCase())).size).toBe(inLevel.length)
       expect(new Set(inLevel.map((word) => `${word[3]}|${word[1].toLowerCase()}`)).size).toBe(inLevel.length)
     }
+  })
+
+  it('has no abbreviations, notes or phrases with punctuation', () => {
+    for (const [english, translation] of words) {
+      expect(english, english).not.toBe(english.toUpperCase())
+      expect(translation, translation).toMatch(/^[\p{L}\s-]+$/u)
+    }
+    expect(words.some((word) => ALWAYS_SKIP.has(word[0].toLowerCase()))).toBe(false)
+  })
+
+  it('has no word that sounds the same in English and Russian', () => {
+    const known = [
+      'computer', 'football', 'internet', 'taxi', 'hotel', 'video', 'virus', 'bank', 'film', 'park', 'sport', 'menu',
+      'pizza', 'bus', 'audience', 'billion', 'maths', 'auto', 'cinema', 'college', 'orange', 'museum', 'chocolate',
+    ]
+    const inPool = new Set(words.map((word) => word[0].toLowerCase()))
+    expect(known.filter((word) => inPool.has(word))).toEqual([])
+  })
+})
+
+describe('soundsAlike', () => {
+  it('finds a Russian word that is the English one', () => {
+    const alike: [string, string][] = [
+      ['computer', "komp'yuter"], ['football', 'futbol'], ['internet', 'internet'], ['taxi', 'taksi'],
+      ['hotel', "otel'"], ['video', 'video'], ['bus', 'avtobus'], ['audience', 'auditoriya'], ['museum', 'muzey'],
+      ['chocolate', 'shokolad'], ['exam', 'ekzamen'], ['doctor', 'doktor'],
+    ]
+    for (const [english, transcription] of alike) expect(soundsAlike(english, transcription), english).toBe(true)
+  })
+
+  it('leaves words that have to be known', () => {
+    const different: [string, string][] = [
+      ['car', 'mashina'], ['day', "den'"], ['money', "den'gi"], ['book', 'kniga'], ['cat', 'koshka'],
+      ['house', 'dom'], ['friend', 'drug'], ['eat', "yest'"], ['big', "bol'shoy"], ['today', 'segodnya'],
+    ]
+    for (const [english, transcription] of different) expect(soundsAlike(english, transcription), english).toBe(false)
   })
 })
 
