@@ -16,13 +16,7 @@ export interface VocabularyTestTexts {
   levelNames: Record<Result, string>
   levelAdvice: Record<Result, string>
   scoreLine: string
-  share: string
-  shareText: string
-  copyLink: string
-  copied: string
   toBot: string
-  sharedBy: string
-  sharedCta: string
   howTitle: string
   how: string[]
   wordsTitle: string
@@ -62,13 +56,7 @@ export const TEXTS: Record<string, VocabularyTestTexts> = {
       C1: 'Вы прошли все пять уровней. Чтобы слова не забывались, повторяйте их квизами.',
     },
     scoreLine: '{level} {correct}/{total}',
-    share: 'Поделиться',
-    shareText: 'Мой уровень английских слов — {level}. Проверьте свой:',
-    copyLink: 'Скопировать ссылку',
-    copied: 'Ссылка скопирована',
     toBot: 'Учить слова в Telegram-боте',
-    sharedBy: 'По этой ссылке поделились результатом: уровень слов {level}.',
-    sharedCta: 'Пройдите тест и сравните.',
     howTitle: 'Как устроен тест',
     how: [
       'Пять уровней по шкале CEFR: A1, A2, B1, B2, C1. На каждом задаётся 5 слов, а слова берутся из самых частых слов этого уровня.',

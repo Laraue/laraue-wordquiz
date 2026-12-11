@@ -10,29 +10,24 @@ import poolData from '~/data/vocabularyTest.json'
 import { TEXTS } from '~/data/vocabularyTestTexts'
 import { seededRandom } from '~/utils/quiz'
 import {
-  answerQuestion, buildLevelQuestions, LEVELS, parseResult, QUESTIONS_PER_LEVEL, resultOf, startTest,
+  answerQuestion, buildLevelQuestions, LEVELS, QUESTIONS_PER_LEVEL, resultOf, startTest,
   type PoolWord, type Result, type TestQuestion,
 } from '~/utils/vocabularyTest'
 
 // The vocabulary test (MIN-84, stage 1): five questions per CEFR level, from A1 up, stopping at the first level
 // that is not passed. It runs in the browser from the word pool in data/vocabularyTest.json (built from the bot's
-// own word list by scripts/build-vocabulary-test.mjs): no backend. The result goes into the share link (?r=B1).
+// own word list by scripts/build-vocabulary-test.mjs): no backend.
 // The page exists in Russian only; its texts are in data/vocabularyTestTexts.ts.
 defineI18nRoute({ locales: ['ru'] })
 
 const { locale } = useI18n()
-const route = useRoute()
 const { gtag } = useGtag()
-const { siteUrl } = useRuntimeConfig().public
 const { imagesBaseAddress } = useRuntimeConfig().public
 const text = computed(() => TEXTS[locale.value] ?? TEXTS.ru!)
 const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''))
 
 const pool = poolData.words as PoolWord[]
-const localePath = useLocalePath()
-// The page's own address in the visitor's language: /ru/vocabulary-test, and the same slug under other prefixes later.
-const pagePath = computed(() => localePath('/vocabulary-test'))
 
 // The prerendered page and the first client render use the same words; they are re-rolled once it is
 // interactive, so each visit gets its own.
@@ -43,7 +38,6 @@ const chosen = ref<number | null>(null)
 const pending = ref(state.value)
 const started = ref(false)
 const finished = ref(false)
-const copied = ref(false)
 
 onMounted(() => {
   questions.value = buildLevelQuestions(pool, 'A1')
@@ -52,11 +46,7 @@ onMounted(() => {
 const question = computed(() => questions.value[Math.min(index.value, questions.value.length - 1)]!)
 const answered = computed(() => chosen.value !== null)
 const result = computed<Result>(() => resultOf(state.value.scores))
-const shared = computed(() => (finished.value ? null : parseResult(route.query.r)))
 const botLink = computed(() => useBotLink('ru', `vtest-${result.value.toLowerCase()}`))
-const shareUrl = computed(() => `${siteUrl}${pagePath.value}?r=${result.value}`)
-const telegramShare = computed(() =>
-  `https://t.me/share/url?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(fill(text.value.shareText, { level: result.value }))}`)
 const lastQuestion = computed(() => index.value === QUESTIONS_PER_LEVEL - 1)
 
 function mark(i: number) {
@@ -100,17 +90,6 @@ function restart() {
   chosen.value = null
   started.value = false
   finished.value = false
-  copied.value = false
-}
-
-async function copyLink() {
-  try {
-    await navigator.clipboard.writeText(shareUrl.value)
-    copied.value = true
-    gtag('event', 'vtest_share', { method: 'copy', level: result.value })
-  } catch {
-    // Clipboard access can be refused; the Telegram button still works.
-  }
 }
 
 // The most frequent words of each level, as page content: the pool is ordered by frequency inside a level.
@@ -156,9 +135,6 @@ useSchemaOrg([
         <div class="vt-intro">
           <h1 id="vt-heading" class="vt-title">{{ text.title }}</h1>
           <p class="vt-sub">{{ text.sub }}</p>
-          <p v-if="shared" class="vt-shared" role="status">
-            {{ fill(text.sharedBy, { level: shared }) }} <b>{{ text.sharedCta }}</b>
-          </p>
         </div>
 
         <div class="vt-stack">
@@ -176,18 +152,15 @@ useSchemaOrg([
           </div>
 
           <div class="vt-panel" :class="{ 'vt-panel--hidden': !finished }" :inert="!finished" role="group" :aria-label="text.resultTitle">
-            <p class="vt-result"><b>{{ fill(text.resultTitle, { level: result }) }}</b><template v-if="text.levelNames[result]"> · {{ text.levelNames[result] }}</template></p>
-            <p class="vt-advice">{{ text.levelAdvice[result] }}</p>
-            <ul class="vt-scores">
-              <li v-for="score in state.scores" :key="score.level">{{ fill(text.scoreLine, score) }}</li>
-            </ul>
+            <div class="vt-verdict">
+              <p class="vt-result"><b>{{ fill(text.resultTitle, { level: result }) }}</b><template v-if="text.levelNames[result]"> · {{ text.levelNames[result] }}</template></p>
+              <p class="vt-advice">{{ text.levelAdvice[result] }}</p>
+              <p class="vt-scores">{{ state.scores.map((score) => fill(text.scoreLine, score)).join(' · ') }}</p>
+            </div>
             <div class="vt-actions">
-              <a :href="botLink" target="_blank" rel="noopener" class="vt-action vt-action--primary vt-action--wide"
+              <a :href="botLink" target="_blank" rel="noopener" class="vt-action vt-action--primary"
                  @click="gtag('event', 'vtest_to_bot', { level: result })">{{ text.toBot }} ↗</a>
-              <a :href="telegramShare" target="_blank" rel="noopener" class="vt-action"
-                 @click="gtag('event', 'vtest_share', { method: 'telegram', level: result })">{{ text.share }}</a>
-              <button type="button" class="vt-action" @click="copyLink">{{ copied ? text.copied : text.copyLink }}</button>
-              <button type="button" class="vt-action vt-action--wide vt-action--text" @click="restart">{{ text.tryAgain }}</button>
+              <button type="button" class="vt-action" @click="restart">{{ text.tryAgain }}</button>
             </div>
           </div>
         </div>
@@ -226,7 +199,6 @@ useSchemaOrg([
 .vt-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
 .vt-title{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-bottom:18px;color:var(--color-text)}
 .vt-sub{font-size:17px;color:var(--color-muted);line-height:1.7}
-.vt-shared{margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--color-accent-soft);color:var(--color-text);font-size:15px;line-height:1.55}
 /* The question panel and the result panel share one cell and both stretch to it (the options grow to fill the
    question panel), so the block keeps its height whatever the question, the translations or the result are. One font family and four sizes: 28 (the word), 18 (the result), 15, 13. */
 .vt-stack{display:grid}
@@ -246,13 +218,12 @@ useSchemaOrg([
 .vt-action:disabled{background:var(--color-soft);color:var(--color-muted);cursor:default}
 .vt-panel > .vt-action{margin-top:auto}
 .vt-options + .vt-action{margin-top:8px;flex:none}
+/* The verdict keeps room for two lines of advice and one of scores, so the block does not change height with the level. */
+.vt-verdict{min-height:calc(27px + 10px + 3em + 10px + 1.5em)}
 .vt-result{font-size:18px}
-.vt-advice{margin-top:10px;min-height:3em}
-.vt-scores{list-style:none;margin:12px 0 0;padding:0;min-height:1.5em;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--color-muted)}
-.vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:14px}
-.vt-action--wide{grid-column:1 / -1}
-.vt-actions .vt-action{min-height:46px}
-.vt-actions .vt-action--text{min-height:34px;background:none}
+.vt-advice{margin-top:10px}
+.vt-scores{margin-top:10px;font-size:13px;color:var(--color-muted)}
+.vt-actions{display:grid;gap:8px;margin-top:auto;padding-top:14px}
 .vt-how{max-width:820px;padding-inline-start:22px;display:grid;gap:12px;font-size:16px;line-height:1.7;color:var(--color-text)}
 .vt-levels{display:grid;gap:12px;margin-top:8px}
 .vt-level{border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);padding:4px 18px}
@@ -267,6 +238,6 @@ useSchemaOrg([
   .vt-panel{padding:18px}
   .vt-word{min-height:0}
   .vt-options{grid-template-columns:1fr}
-  .vt-advice{min-height:6em}
+  .vt-verdict{min-height:calc(27px + 10px + 6em + 10px + 3em)}
 }
 </style>

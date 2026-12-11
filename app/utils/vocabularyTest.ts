@@ -85,9 +85,3 @@ export function resultOf(scores: LevelScore[]): Result {
   const passed = scores.filter((score) => score.correct >= PASS_SCORE)
   return passed.length === 0 ? 'A0' : passed[passed.length - 1]!.level
 }
-
-/** The result from the link's ?r= value, or null for anything else. */
-export function parseResult(value: unknown): Result | null {
-  const text = Array.isArray(value) ? value[0] : value
-  return typeof text === 'string' && (RESULTS as string[]).includes(text.toUpperCase()) ? (text.toUpperCase() as Result) : null
-}

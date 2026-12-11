@@ -4,7 +4,7 @@ import pool from '../app/data/vocabularyTest.json'
 import { ALWAYS_SKIP, buildPool, LEVELS as POOL_LEVELS, soundsAlike, WORDS_PER_LEVEL } from '../scripts/vocabularyPool.mjs'
 import { seededRandom } from '../app/utils/quiz'
 import {
-  answerQuestion, buildLevelQuestions, LEVELS, OPTIONS, parseResult, PASS_SCORE, QUESTIONS_PER_LEVEL,
+  answerQuestion, buildLevelQuestions, LEVELS, OPTIONS, PASS_SCORE, QUESTIONS_PER_LEVEL,
   resultOf, startTest, type PoolWord, type TestState,
 } from '../app/utils/vocabularyTest'
 
@@ -174,14 +174,5 @@ describe('the test', () => {
     const state = play([0])
     expect(state.finished).toBe(true)
     expect(resultOf(state.scores)).toBe('A0')
-  })
-})
-
-describe('parseResult', () => {
-  it('accepts a level in any case and nothing else', () => {
-    expect(parseResult('b1')).toBe('B1')
-    expect(parseResult('A0')).toBe('A0')
-    expect(parseResult(['C1', 'x'])).toBe('C1')
-    for (const bad of ['C2', '', 'B1 ', undefined, null, 5, '<script>']) expect(parseResult(bad)).toBeNull()
   })
 })
