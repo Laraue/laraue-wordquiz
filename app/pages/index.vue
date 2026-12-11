@@ -190,7 +190,7 @@ useSchemaOrg([
       <div>
         <LTryQuiz :pair="locale" />
         <p v-if="vocabularyTest" class="try-more">
-          <NuxtLink :to="localePath('/test-slovarnogo-zapasa')">{{ vocabularyTest.landingLink }}</NuxtLink>
+          <NuxtLink :to="localePath('/vocabulary-test')">{{ vocabularyTest.landingLink }}</NuxtLink>
         </p>
       </div>
     </LSection>

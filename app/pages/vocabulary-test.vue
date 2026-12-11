@@ -31,7 +31,9 @@ const fill = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? ''))
 
 const pool = poolData.words as PoolWord[]
-const pagePath = '/ru/test-slovarnogo-zapasa'
+const localePath = useLocalePath()
+// The page's own address in the visitor's language: /ru/vocabulary-test, and the same slug under other prefixes later.
+const pagePath = computed(() => localePath('/vocabulary-test'))
 
 // The prerendered page and the first client render use the same words; they are re-rolled once it is
 // interactive, so each visit gets its own.
@@ -53,7 +55,7 @@ const answered = computed(() => chosen.value !== null)
 const result = computed<Result>(() => resultOf(state.value.scores))
 const shared = computed(() => (finished.value ? null : parseResult(route.query.r)))
 const botLink = computed(() => useBotLink('ru', `vtest-${result.value.toLowerCase()}`))
-const shareUrl = computed(() => `${siteUrl}${pagePath}?r=${result.value}`)
+const shareUrl = computed(() => `${siteUrl}${pagePath.value}?r=${result.value}`)
 const telegramShare = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(fill(text.value.shareText, { level: result.value }))}`)
 const lastQuestion = computed(() => index.value === QUESTIONS_PER_LEVEL - 1)
