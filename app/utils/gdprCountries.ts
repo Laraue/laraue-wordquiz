@@ -44,7 +44,18 @@ export function isAnalyticsBlockedCountry(countryCode?: string | null): boolean 
 // time the country stays unresolved, which is the safe consent-required path.
 const COUNTRY_DETECTION_TIMEOUT_MS = 1500
 
-export async function detectCountryCode(): Promise<string | null> {
+// Cloudflare answers /cdn-cgi/trace at its edge, so a local origin (dev server, a production preview)
+// has no such endpoint: asking it only fills the console with 404s. Same rule as the Boards frontend.
+export function isLocalHost(hostname: string): boolean {
+  return hostname === 'localhost'
+    || hostname.endsWith('.localhost')
+    || /^127(?:\.\d{1,3}){3}$/.test(hostname)
+    || hostname === '[::1]'
+    || hostname === '::1'
+}
+
+export async function detectCountryCode(hostname: string = globalThis.location?.hostname ?? ''): Promise<string | null> {
+  if (isLocalHost(hostname)) return null
   try {
     const res = await fetch('/cdn-cgi/trace', { cache: 'no-store', signal: AbortSignal.timeout(COUNTRY_DETECTION_TIMEOUT_MS) })
     if (!res.ok) return null
