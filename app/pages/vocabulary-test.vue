@@ -211,7 +211,7 @@ useSchemaOrg([
     <!-- ══ WORDS BY LEVEL ══ -->
     <LSection type="light" :title="text.wordsTitle" :post-title="text.wordsSub">
       <div class="vt-levels">
-        <details v-for="group in wordsByLevel" :key="group.level" class="vt-level" :open="group.level === 'A1'">
+        <details v-for="group in wordsByLevel" :key="group.level" class="vt-level">
           <summary>{{ fill(text.wordsOfLevel, { level: group.level }) }}</summary>
           <ul class="vt-words">
             <li v-for="word in group.words" :key="word[0]"><b>{{ word[0] }}</b> — {{ word[1] }}</li>
