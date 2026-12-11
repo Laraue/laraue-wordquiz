@@ -1,10 +1,15 @@
 <script setup lang="ts">
+import { TEXTS } from '~/data/vocabularyTestTexts'
+
 const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 
 // Same /start source label as the page's buttons: users from this site show up as "wordquiz" in the bot's funnel.
 const botLink = useBotLink()
+
+// A page in the visitor's language that the header links to (the vocabulary test exists in Russian only for now).
+const test = computed(() => TEXTS[locale.value])
 </script>
 
 <template>
@@ -15,6 +20,7 @@ const botLink = useBotLink()
         <span>{{ t('nav_brand') }}</span>
       </NuxtLink>
       <nav class="nav-right" :aria-label="t('nav_lang_label')">
+        <NuxtLink v-if="test" :to="localePath('/vocabulary-test')" class="nav-link">{{ test.navLink }}</NuxtLink>
         <a
           v-for="item in locales"
           :key="item.code"
@@ -36,6 +42,8 @@ const botLink = useBotLink()
 .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--color-text);font-family:var(--serif);font-size:16px;font-weight:700}
 .nav-logo{border-radius:8px}
 .nav-right{display:flex;align-items:center;gap:6px}
+.nav-link{margin-inline-end:10px;font-size:14px;font-weight:600;text-decoration:none;color:var(--color-muted);white-space:nowrap}
+.nav-link:hover,.nav-link.router-link-active{color:var(--color-text)}
 .nav-lang{padding:6px 10px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;color:var(--color-muted)}
 .nav-lang:hover{color:var(--color-text)}
 .nav-lang--active{color:var(--color-text);background:var(--color-divider)}
@@ -46,6 +54,11 @@ const botLink = useBotLink()
   /* five languages and the button must fit one line on a phone */
   .nav-right{gap:2px}
   .nav-lang{padding:6px}
+  .nav-link{margin-inline-end:4px;font-size:13px}
   .nav-cta{margin-inline-start:4px;padding:8px 12px;white-space:nowrap}
+}
+/* The language links and the button already fill a phone's width; the landing has its own link to the test. */
+@media(max-width:560px){
+  .nav-link{display:none}
 }
 </style>
