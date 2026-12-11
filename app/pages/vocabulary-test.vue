@@ -205,7 +205,7 @@ useSchemaOrg([
 .vt-panel{grid-area:1 / 1;display:flex;flex-direction:column;padding:24px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover);font-family:inherit;font-size:15px;line-height:1.5;color:var(--color-text)}
 .vt-panel--hidden{visibility:hidden}
 .vt-step{font-size:13px;font-weight:var(--font-weight-semibold);color:var(--color-muted)}
-.vt-word{flex:1;display:flex;align-items:center;margin:0 0 8px;min-height:1.3em;font-size:32px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.vt-word{flex:1;display:flex;align-items:center;margin:0 0 20px;min-height:1.3em;font-size:32px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .vt-options{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(56px,1fr);gap:8px}
 .vt-option,.vt-action{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:15px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
 .vt-option:hover:not(:disabled),.vt-action:hover:not(:disabled){background:var(--color-accent);color:#fff}
