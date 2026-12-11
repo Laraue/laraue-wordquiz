@@ -177,7 +177,7 @@ useSchemaOrg([
           </div>
 
           <div class="vt-panel" :class="{ 'vt-panel--hidden': !finished }" :inert="!finished" role="group" :aria-label="text.resultTitle">
-            <p class="vt-result"><b>{{ fill(text.resultTitle, { level: result }) }}</b> · {{ text.levelNames[result] }}</p>
+            <p class="vt-result"><b>{{ fill(text.resultTitle, { level: result }) }}</b><template v-if="text.levelNames[result]"> · {{ text.levelNames[result] }}</template></p>
             <p class="vt-advice">{{ text.levelAdvice[result] }}</p>
             <ul class="vt-scores">
               <li v-for="score in state.scores" :key="score.level">{{ fill(text.scoreLine, score) }}</li>
@@ -189,7 +189,7 @@ useSchemaOrg([
               <a :href="telegramShare" target="_blank" rel="noopener" class="vt-action"
                  @click="gtag('event', 'vtest_share', { method: 'telegram', level: result })">{{ text.share }}</a>
               <button type="button" class="vt-action" @click="copyLink">{{ copied ? text.copied : text.copyLink }}</button>
-              <button type="button" class="vt-action vt-action--wide" @click="restart">{{ text.tryAgain }}</button>
+              <button type="button" class="vt-action vt-action--wide vt-action--text" @click="restart">{{ text.tryAgain }}</button>
             </div>
           </div>
         </div>
@@ -235,9 +235,9 @@ useSchemaOrg([
 .vt-panel{grid-area:1 / 1;display:flex;flex-direction:column;padding:24px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover);font-family:inherit;font-size:15px;line-height:1.5;color:var(--color-text)}
 .vt-panel--hidden{visibility:hidden}
 .vt-step{font-size:13px;font-weight:var(--font-weight-semibold);color:var(--color-muted)}
-.vt-word{margin:8px 0 18px;min-height:2.4em;font-size:28px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
-.vt-options{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(52px,1fr);gap:8px}
-.vt-option,.vt-action{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 10px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:15px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
+.vt-word{margin:8px 0 16px;min-height:1.3em;font-size:28px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.vt-options{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(48px,56px);gap:8px}
+.vt-option,.vt-action{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:15px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
 .vt-option:hover:not(:disabled),.vt-action:hover:not(:disabled){background:var(--color-accent);color:#fff}
 .vt-option:focus-visible,.vt-action:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
 .vt-option:disabled{cursor:default}
@@ -249,11 +249,12 @@ useSchemaOrg([
 .vt-panel > .vt-action{margin-top:auto}
 .vt-options + .vt-action{margin-top:14px;flex:none}
 .vt-result{font-size:18px}
-.vt-advice{margin-top:10px;min-height:4.5em}
+.vt-advice{margin-top:10px;min-height:3em}
 .vt-scores{list-style:none;margin:12px 0 0;padding:0;min-height:1.5em;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--color-muted)}
 .vt-note{margin-top:10px;font-size:13px;color:var(--color-muted)}
 .vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
 .vt-action--wide{grid-column:1 / -1}
+.vt-action--text{min-height:36px;background:none}
 .vt-how{max-width:820px;padding-inline-start:22px;display:grid;gap:12px;font-size:16px;line-height:1.7;color:var(--color-text)}
 .vt-levels{display:grid;gap:12px;margin-top:8px}
 .vt-level{border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);padding:4px 18px}
@@ -268,6 +269,6 @@ useSchemaOrg([
   .vt-panel{padding:18px}
   .vt-word{min-height:0}
   .vt-options{grid-template-columns:1fr}
-  .vt-advice{min-height:7em}
+  .vt-advice{min-height:6em}
 }
 </style>
