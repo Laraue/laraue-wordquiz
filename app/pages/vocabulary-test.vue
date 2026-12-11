@@ -58,7 +58,6 @@ const shareUrl = computed(() => `${siteUrl}${pagePath.value}?r=${result.value}`)
 const telegramShare = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(fill(text.value.shareText, { level: result.value }))}`)
 const lastQuestion = computed(() => index.value === QUESTIONS_PER_LEVEL - 1)
-const totalAsked = computed(() => state.value.scores.reduce((sum, score) => sum + score.total, 0))
 
 function mark(i: number) {
   if (!answered.value) return ''
@@ -182,7 +181,6 @@ useSchemaOrg([
             <ul class="vt-scores">
               <li v-for="score in state.scores" :key="score.level">{{ fill(text.scoreLine, score) }}</li>
             </ul>
-            <p class="vt-note">{{ fill(text.resultNote, { total: totalAsked }) }}</p>
             <div class="vt-actions">
               <a :href="botLink" target="_blank" rel="noopener" class="vt-action vt-action--primary vt-action--wide"
                  @click="gtag('event', 'vtest_to_bot', { level: result })">{{ text.toBot }} ↗</a>
@@ -235,8 +233,8 @@ useSchemaOrg([
 .vt-panel{grid-area:1 / 1;display:flex;flex-direction:column;padding:24px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover);font-family:inherit;font-size:15px;line-height:1.5;color:var(--color-text)}
 .vt-panel--hidden{visibility:hidden}
 .vt-step{font-size:13px;font-weight:var(--font-weight-semibold);color:var(--color-muted)}
-.vt-word{flex:1;display:flex;align-items:center;margin:0 0 8px;min-height:1.3em;font-size:28px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
-.vt-options{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(52px,1fr);gap:8px}
+.vt-word{flex:1;display:flex;align-items:center;margin:0 0 8px;min-height:1.3em;font-size:32px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.vt-options{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(56px,1fr);gap:8px}
 .vt-option,.vt-action{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 10px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:15px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
 .vt-option:hover:not(:disabled),.vt-action:hover:not(:disabled){background:var(--color-accent);color:#fff}
 .vt-option:focus-visible,.vt-action:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
@@ -251,10 +249,10 @@ useSchemaOrg([
 .vt-result{font-size:18px}
 .vt-advice{margin-top:10px;min-height:3em}
 .vt-scores{list-style:none;margin:12px 0 0;padding:0;min-height:1.5em;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--color-muted)}
-.vt-note{margin-top:10px;font-size:13px;color:var(--color-muted)}
-.vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
+.vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:14px}
 .vt-action--wide{grid-column:1 / -1}
-.vt-action--text{min-height:36px;background:none}
+.vt-actions .vt-action{min-height:46px}
+.vt-actions .vt-action--text{min-height:34px;background:none}
 .vt-how{max-width:820px;padding-inline-start:22px;display:grid;gap:12px;font-size:16px;line-height:1.7;color:var(--color-text)}
 .vt-levels{display:grid;gap:12px;margin-top:8px}
 .vt-level{border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);padding:4px 18px}

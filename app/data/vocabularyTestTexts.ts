@@ -13,7 +13,6 @@ export interface VocabularyTestTexts {
   seeResult: string
   tryAgain: string
   resultTitle: string
-  resultNote: string
   levelNames: Record<Result, string>
   levelAdvice: Record<Result, string>
   scoreLine: string
@@ -53,7 +52,6 @@ export const TEXTS: Record<string, VocabularyTestTexts> = {
     seeResult: 'Показать результат',
     tryAgain: 'Пройти ещё раз',
     resultTitle: 'Ваш уровень слов: {level}',
-    resultNote: 'Это быстрая оценка по {total} словам, а не экзамен.',
     levelNames: { A0: '', A1: 'начальный', A2: 'элементарный', B1: 'средний', B2: 'выше среднего', C1: 'продвинутый' },
     levelAdvice: {
       A0: 'Начните с самых частых слов: квиз в боте начинается с уровня A1, с лёгких слов.',
