@@ -32,7 +32,9 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOutside))
         <span>{{ t('nav_brand') }}</span>
       </NuxtLink>
       <nav class="nav-right">
-        <NuxtLink v-if="test" :to="localePath('/vocabulary-test')" class="nav-link">{{ test.navLink }}</NuxtLink>
+        <NuxtLink v-if="test" :to="localePath('/vocabulary-test')" class="nav-link" :aria-label="test.navLink">
+          <span class="nav-link-full">{{ test.navLink }}</span><span class="nav-link-short">{{ test.navLinkShort }}</span>
+        </NuxtLink>
         <div ref="picker" class="nav-picker" @keydown.esc="close">
           <button type="button" class="nav-lang" :aria-expanded="open" aria-haspopup="true" :aria-label="t('nav_lang_label')" @click="open = !open">
             <svg class="nav-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -69,6 +71,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOutside))
 .nav-right{display:flex;align-items:center;gap:6px}
 .nav-link{margin-inline-end:10px;font-size:14px;font-weight:600;text-decoration:none;color:var(--color-muted);white-space:nowrap}
 .nav-link:hover,.nav-link.router-link-active{color:var(--color-text)}
+.nav-link-short{display:none}
 .nav-picker{position:relative}
 .nav-lang{display:flex;align-items:center;gap:4px;padding:6px 10px;border:0;border-radius:8px;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--color-text);cursor:pointer}
 .nav-lang:hover,.nav-lang[aria-expanded='true']{background:var(--color-divider)}
@@ -85,6 +88,8 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOutside))
   .nav-brand span{display:none}
   .nav-right{gap:2px}
   .nav-link{margin-inline-end:4px;font-size:13px}
+  .nav-link-full{display:none}
+  .nav-link-short{display:inline}
   .nav-cta{margin-inline-start:4px;padding:8px 12px;white-space:nowrap}
 }
 </style>

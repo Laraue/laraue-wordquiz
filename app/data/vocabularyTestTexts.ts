@@ -30,8 +30,9 @@ export interface VocabularyTestTexts {
   ctaButton: string
   /** The link to the test from the landing's try-it block. */
   landingLink: string
-  /** The link in the site header. */
+  /** The link in the site header, and its shorter form for a phone's narrow header. */
   navLink: string
+  navLinkShort: string
 }
 
 export const TEXTS: Record<string, VocabularyTestTexts> = {
@@ -80,7 +81,8 @@ export const TEXTS: Record<string, VocabularyTestTexts> = {
     ctaSub: 'Откройте @learn_lang_bot: слова идут квизами по уровням CEFR, бот напоминает о занятиях и показывает прогресс.',
     ctaButton: 'Открыть бота',
     landingLink: 'Тест на словарный запас английского по уровням A1–C1 →',
-    navLink: 'Тест слов',
+    navLink: 'Тест словарного запаса',
+    navLinkShort: 'Тест A1–C1',
   },
   uz: {
     seoTitle: 'Ingliz tili darajasini aniqlash testi — soʻzlar, A1–C1',
@@ -127,5 +129,6 @@ export const TEXTS: Record<string, VocabularyTestTexts> = {
     ctaSub: '@learn_lang_bot ni oching: soʻzlar CEFR darajalari boʻyicha testlar bilan beriladi, bot mashgʻulotlarni eslatadi va natijani koʻrsatib boradi.',
     landingLink: 'Ingliz tili darajasini aniqlash testi: A1–C1 →',
     navLink: 'Daraja testi',
+    navLinkShort: 'Daraja testi',
   },
 }
