@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { useSchemaOrg } from '@unhead/schema-org/vue'
 import LMainContent from '~/components/ui/LMainContent.vue'
 import LSection from '~/components/landins/LSection.vue'
-import LBotChat from '~/components/landins/LBotChat.vue'
 import LFaqSection from '~/components/landins/LFaqSection.vue'
 import LCallToAction from '~/components/landins/LCallToAction.vue'
 import LActionButton from '~/components/landins/LActionButton.vue'
@@ -163,39 +162,35 @@ useSchemaOrg([
           </p>
         </div>
 
-        <div class="vt-card">
-          <div class="vt-stack">
-            <LBotChat class="vt-face" :class="{ 'vt-face--hidden': finished }" :inert="finished" :label="text.title" interactive>
-              <p>{{ fill(text.questionOf, { level: question.level, n: index + 1, total: QUESTIONS_PER_LEVEL }) }}</p>
-              <p class="gap"><b>{{ question.word }}</b></p>
-              <template #buttons>
-                <button v-for="(option, i) in question.options" :key="option" type="button" class="key"
-                        :class="{ 'key--right': answered && i === question.correctIndex, 'key--wrong': answered && i === chosen && i !== question.correctIndex }"
-                        :disabled="answered" @click="answer(i)">{{ mark(i) }}{{ option }}</button>
-                <!-- Always in the layout, hidden until an answer is given, so the card does not change its height. -->
-                <button type="button" class="key key--wide key--next" :class="{ 'key--hidden': !answered }"
-                        :disabled="!answered" :tabindex="answered ? 0 : -1" :aria-hidden="!answered" @click="next">
-                  {{ pending.finished ? text.seeResult : text.next }}
-                </button>
-              </template>
-            </LBotChat>
+        <div class="vt-stack">
+          <div class="vt-panel" :class="{ 'vt-panel--hidden': finished }" :inert="finished" role="group" :aria-label="text.title">
+            <p class="vt-step">{{ fill(text.questionOf, { level: question.level, n: index + 1, total: QUESTIONS_PER_LEVEL }) }}</p>
+            <p class="vt-word">{{ question.word }}</p>
+            <div class="vt-options">
+              <button v-for="(option, i) in question.options" :key="option" type="button" class="vt-option"
+                      :class="{ 'vt-option--right': answered && i === question.correctIndex, 'vt-option--wrong': answered && i === chosen && i !== question.correctIndex }"
+                      :disabled="answered" @click="answer(i)">{{ mark(i) }}{{ option }}</button>
+            </div>
+            <button type="button" class="vt-action vt-action--primary" :disabled="!answered" @click="next">
+              {{ pending.finished ? text.seeResult : text.next }}
+            </button>
+          </div>
 
-            <LBotChat class="vt-face" :class="{ 'vt-face--hidden': !finished }" :inert="!finished" :label="text.resultTitle" interactive>
-              <p><b>{{ fill(text.resultTitle, { level: result }) }}</b> · {{ text.levelNames[result] }}</p>
-              <p class="gap">{{ text.levelAdvice[result] }}</p>
-              <ul class="vt-scores">
-                <li v-for="score in state.scores" :key="score.level">{{ fill(text.scoreLine, score) }}</li>
-              </ul>
-              <p class="gap vt-note">{{ fill(text.resultNote, { total: totalAsked }) }}</p>
-              <template #buttons>
-                <a :href="botLink" target="_blank" rel="noopener" class="key key--wide key--next"
-                   @click="gtag('event', 'vtest_to_bot', { level: result })">{{ text.toBot }} ↗</a>
-                <a :href="telegramShare" target="_blank" rel="noopener" class="key"
-                   @click="gtag('event', 'vtest_share', { method: 'telegram', level: result })">{{ text.share }}</a>
-                <button type="button" class="key" @click="copyLink">{{ copied ? text.copied : text.copyLink }}</button>
-                <button type="button" class="key key--wide" @click="restart">{{ text.tryAgain }}</button>
-              </template>
-            </LBotChat>
+          <div class="vt-panel" :class="{ 'vt-panel--hidden': !finished }" :inert="!finished" role="group" :aria-label="text.resultTitle">
+            <p class="vt-result"><b>{{ fill(text.resultTitle, { level: result }) }}</b> · {{ text.levelNames[result] }}</p>
+            <p class="vt-advice">{{ text.levelAdvice[result] }}</p>
+            <ul class="vt-scores">
+              <li v-for="score in state.scores" :key="score.level">{{ fill(text.scoreLine, score) }}</li>
+            </ul>
+            <p class="vt-note">{{ fill(text.resultNote, { total: totalAsked }) }}</p>
+            <div class="vt-actions">
+              <a :href="botLink" target="_blank" rel="noopener" class="vt-action vt-action--primary vt-action--wide"
+                 @click="gtag('event', 'vtest_to_bot', { level: result })">{{ text.toBot }} ↗</a>
+              <a :href="telegramShare" target="_blank" rel="noopener" class="vt-action"
+                 @click="gtag('event', 'vtest_share', { method: 'telegram', level: result })">{{ text.share }}</a>
+              <button type="button" class="vt-action" @click="copyLink">{{ copied ? text.copied : text.copyLink }}</button>
+              <button type="button" class="vt-action vt-action--wide" @click="restart">{{ text.tryAgain }}</button>
+            </div>
           </div>
         </div>
       </div>
@@ -234,12 +229,29 @@ useSchemaOrg([
 .vt-title{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin-bottom:18px;color:var(--color-text)}
 .vt-sub{font-size:17px;color:var(--color-muted);line-height:1.7}
 .vt-shared{margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--color-accent-soft);color:var(--color-text);font-size:15px;line-height:1.55}
-/* The question card and the result card share one cell, so the block is as tall as the taller one. */
+/* The question panel and the result panel share one cell, so the block is as tall as the taller one. */
 .vt-stack{display:grid}
-.vt-face{grid-area:1 / 1;align-self:start}
-.vt-face--hidden{visibility:hidden}
-.vt-scores{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:2px;font-size:14px;color:var(--color-muted)}
-.vt-note{font-size:13px;color:var(--color-muted)}
+.vt-panel{grid-area:1 / 1;align-self:start;padding:28px;border-radius:var(--radius-card);background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-popover)}
+.vt-panel--hidden{visibility:hidden}
+.vt-step{font-size:13px;font-weight:var(--font-weight-semibold);letter-spacing:.04em;color:var(--color-muted)}
+.vt-word{margin:10px 0 22px;font-family:var(--serif);font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.15;color:var(--color-text);overflow-wrap:anywhere}
+.vt-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vt-option,.vt-action{padding:13px 12px;border:0;border-radius:12px;background:var(--color-accent-soft);color:var(--color-accent);font-family:inherit;font-size:16px;font-weight:var(--font-weight-medium);line-height:1.3;text-align:center;text-decoration:none;cursor:pointer;transition:background var(--duration-base),color var(--duration-base)}
+.vt-option:hover:not(:disabled),.vt-action:hover:not(:disabled){background:var(--color-accent);color:#fff}
+.vt-option:focus-visible,.vt-action:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+.vt-option:disabled{cursor:default}
+.vt-option--right{background:color-mix(in srgb, var(--color-success) 18%, transparent);color:var(--color-success)}
+.vt-option--wrong{background:color-mix(in srgb, var(--color-danger) 16%, transparent);color:var(--color-danger)}
+.vt-action--primary{background:var(--color-accent);color:#fff}
+.vt-action--primary:hover:not(:disabled){filter:brightness(1.08)}
+.vt-action:disabled{background:var(--color-soft);color:var(--color-muted);cursor:default}
+.vt-panel > .vt-action{display:block;width:100%;margin-top:14px}
+.vt-result{font-size:20px;color:var(--color-text)}
+.vt-advice{margin-top:12px;font-size:16px;line-height:1.6;color:var(--color-text)}
+.vt-scores{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px;font-size:14px;color:var(--color-muted)}
+.vt-note{margin-top:14px;font-size:13px;color:var(--color-muted)}
+.vt-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.vt-action--wide{grid-column:1 / -1}
 .vt-how{max-width:820px;padding-inline-start:22px;display:grid;gap:12px;font-size:16px;line-height:1.7;color:var(--color-text)}
 .vt-levels{display:grid;gap:12px;margin-top:8px}
 .vt-level{border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);padding:4px 18px}
@@ -251,5 +263,7 @@ useSchemaOrg([
 }
 @media(max-width:720px){
   .vt-hero{padding:36px 22px 56px}
+  .vt-panel{padding:20px}
+  .vt-options{grid-template-columns:1fr}
 }
 </style>
