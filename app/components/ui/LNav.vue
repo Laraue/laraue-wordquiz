@@ -35,6 +35,10 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOutside))
         <NuxtLink v-if="test" :to="localePath('/vocabulary-test')" class="nav-link">{{ test.navLink }}</NuxtLink>
         <div ref="picker" class="nav-picker" @keydown.esc="close">
           <button type="button" class="nav-lang" :aria-expanded="open" aria-haspopup="true" :aria-label="t('nav_lang_label')" @click="open = !open">
+            <svg class="nav-globe" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+            </svg>
             {{ locale.toUpperCase() }} <span class="nav-caret" aria-hidden="true">▾</span>
           </button>
           <ul class="nav-menu" :class="{ 'nav-menu--open': open }">
@@ -68,6 +72,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeOutside))
 .nav-picker{position:relative}
 .nav-lang{display:flex;align-items:center;gap:4px;padding:6px 10px;border:0;border-radius:8px;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--color-text);cursor:pointer}
 .nav-lang:hover,.nav-lang[aria-expanded='true']{background:var(--color-divider)}
+.nav-globe{flex:none;color:var(--color-muted)}
 .nav-caret{font-size:10px;color:var(--color-muted)}
 .nav-menu{display:none;position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:150px;margin:0;padding:6px;list-style:none;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface);box-shadow:var(--shadow-popover)}
 .nav-menu--open{display:block}
