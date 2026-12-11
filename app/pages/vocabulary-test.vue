@@ -15,8 +15,8 @@ import {
 } from '~/utils/vocabularyTest'
 
 // The vocabulary test (MIN-84, stage 1): five questions per CEFR level, from A1 up, stopping at the first level
-// that is not passed. It runs in the browser from the word pool in data/vocabularyTest.json (built from the bot's
-// own word list by scripts/build-vocabulary-test.mjs): no backend.
+// that is not passed. It runs in the browser from the fixed word pool in data/vocabularyTest.json (1,000 words of the
+// bot's word list, with no words that sound the same in English and Russian): no backend.
 // The page exists in Russian only; its texts are in data/vocabularyTestTexts.ts.
 defineI18nRoute({ locales: ['ru'] })
 
